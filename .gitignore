@@ -1,0 +1,9 @@
+# Archivos temporales de Visual Studio
+.vs/
+*.suo
+*.user
+
+# Carpetas de compilación (generan basura)
+bin/
+obj/
+

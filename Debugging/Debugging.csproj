@@ -1,0 +1,117 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="17.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0.10318</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D911AAAE-27C3-4CD1-8D1A-904AD43D771C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Debugging</RootNamespace>
+    <AssemblyName>Debugging</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Dsl\GeneratedCode\EARSRCNRRDERAWebBDSchema.xsd">
+      <Link>EARSRCNRRDERAWebBDSchema.xsd</Link>
+      <SubType>
+      </SubType>
+    </None>
+    <None Include="ALQUILA.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="AUTOR.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="ESCRIBE.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="Generator_PHP.php">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="Generator_SQL.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Generator_SQL.sql</LastGenOutput>
+    </None>
+    <None Include="EARSRCNRRDERAWebBDReportVB.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>EARSRCNRRDERAWebBDReportVB.txt</LastGenOutput>
+    </None>
+    <None Include="EJEMPLAR.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="HOME.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="LIBRO.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="Sample.EARSRCNRR_DSLDERAWebBD" />
+    <None Include="Sample.EARSRCNRR_DSLDERAWebBD.diagram">
+      <DependentUpon>Sample.EARSRCNRR_DSLDERAWebBD</DependentUpon>
+    </None>
+    <None Include="SOCIA.php">
+      <DependentUpon>Generator_PHP.tt</DependentUpon>
+    </None>
+    <None Include="Test.EARSRCNRR_DSLDERAWebBD" />
+    <None Include="Test.EARSRCNRR_DSLDERAWebBD.diagram">
+      <DependentUpon>Test.EARSRCNRR_DSLDERAWebBD</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4df5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="EARSRCNRRDERAWebBDReportVB.txt">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EARSRCNRRDERAWebBDReportVB.tt</DependentUpon>
+    </Content>
+    <Content Include="Generator_PHP.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Generator_PHP.php</LastGenOutput>
+    </Content>
+    <Content Include="Generator_SQL.sql">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Generator_SQL.tt</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

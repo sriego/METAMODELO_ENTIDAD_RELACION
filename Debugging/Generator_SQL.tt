@@ -1,0 +1,726 @@
+﻿<#@ template language="C#" hostspecific="true" inherits="Microsoft.VisualStudio.TextTemplating.VSHost.ModelingTextTransformation" #>
+<#@ output extension=".sql" #>
+<#@ EARSRCNRRDERAWebBD processor="EARSRCNRRDERAWebBDDirectiveProcessor" requires="fileName='Sample.EARSRCNRR_DSLDERAWebBD'" #>
+
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.Linq" #>
+
+
+<#
+//———————————————————————————————————————
+// CREATE DATABASE
+//———————————————————————————————————————
+
+if (this.CanvasDERAWebBD.solutionDERAWebBD != "")
+{
+    WriteLine("DROP DATABASE IF EXISTS " + this.CanvasDERAWebBD.solutionDERAWebBD + ";");
+    WriteLine("CREATE DATABASE " + this.CanvasDERAWebBD.solutionDERAWebBD + ";");
+    WriteLine("USE " + this.CanvasDERAWebBD.solutionDERAWebBD + ";\n");
+}
+else
+{
+    WriteLine("DROP DATABASE IF EXISTS DERAWebBD;");
+    WriteLine("CREATE DATABASE DERAWebBD;");
+    WriteLine("USE DERAWebBD;\n");
+}
+
+
+#>
+
+<#
+//———————————————————————————————————————
+// MAIN [SQL ENTITY TABLES]
+//———————————————————————————————————————
+
+foreach (Entity entity in this.CanvasDERAWebBD.Entities)
+{
+    WriteLine("CREATE TABLE IF NOT EXISTS " + entity.Name + " (");
+
+    //PRINT ATTR : name type CHECK(constraint) isNullable allowDuplicates
+		//KEY
+    Entity[] primariesKey = GetAttributeKeyEntities(entity);
+    for (int i = 0; i < primariesKey.Length; i++)
+        WriteLine("\t" + PrintAttribute(primariesKey[i].AttributeKey) + ",");
+
+		//REST ATTR
+    foreach (AttributeEntity attr in entity.AttributeEntity)
+        WriteLine("\t" + PrintAttribute(attr) + ",");
+        
+        //FOREIGN 
+	Entity[] foreignEntities = GetForeignEntities(entity);
+    for (int i = 0; i < foreignEntities.Length; i++)
+    {
+        Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt)
+		{
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity)
+			{
+				WriteLine("\t" + PrintReflexive(weakEnt.AttributeKey, weakEnt, relation) + ",");
+				WriteLine("\t" + PrintReflexive(strong.AttributeKey, weakEnt, relation) + ",");
+			}
+			else
+			{
+				WriteLine("\t" + PrintAttributeForeign(weakEnt.AttributeKey, weakEnt, relation) + ",");
+				WriteLine("\t" + PrintAttributeForeign(strong.AttributeKey, weakEnt, relation) + ",");
+			}
+		}
+		else
+		{
+			if (foreignEntities[i] == entity)
+				WriteLine("\t" + PrintReflexive(foreignEntities[i].AttributeKey, entity, relation) + ",");
+			else
+				WriteLine("\t" + PrintAttributeForeign(foreignEntities[i].AttributeKey, foreignEntities[i], relation) + ",");
+		}
+        foreach (AttributeRelation attr in relation.AttributeRelation)
+            WriteLine("\t" + PrintAttribute(attr) + ",");
+    }
+
+    // PRIMARY KEY (attrKey)
+	if (foreignEntities.Length == 0 && primariesKey.Length == 1)
+		WriteLine(PrintPrimaryKey(primariesKey));
+	else
+		WriteLine(PrintPrimaryKey(primariesKey) + ",");
+	
+    // FOREIGN RULES
+    System.Collections.Generic.List<Entity> list = primariesKey.ToList();
+	list.Remove(entity);
+    primariesKey = list.ToArray();
+
+	PrintForeingRules(primariesKey, entity, true);
+    
+    if (foreignEntities.Length > 0 && primariesKey.Length > 0)
+        WriteLine(",");
+    else if (primariesKey.Length > 0)
+        WriteLine("");
+	
+    PrintForeingRules(foreignEntities, entity, false);
+    
+    if (foreignEntities.Length > 0)
+        WriteLine("");
+    WriteLine(");\n");
+}
+#>
+
+<#
+//———————————————————————————————————————
+// MAIN [SQL RELATION TABLES]
+//———————————————————————————————————————
+
+foreach (Relation relation in this.CanvasDERAWebBD.Relations)
+{
+    if(IsManyToMany(relation)) 
+    {
+        WriteLine($"CREATE TABLE IF NOT EXISTS {relation.Name} (");
+
+        Entity leftEntity = Left_Re_En.GetLinkToLeft_Entities(relation).Left_Entity;
+        Entity rightEntity = Right_Re_En.GetLinkToRight_Entities(relation).Right_Entity;
+		
+		//ENTITIES RELATION KEY
+		PrintKeyEntitiesNM(leftEntity, true, relation);
+		PrintKeyEntitiesNM(rightEntity, false, relation);
+
+		//REST ATTR
+    	foreach (AttributeRelation attr in relation.AttributeRelation)
+            WriteLine("\t" + PrintAttribute(attr) + ",");
+        
+        //PRIMARY KEY RULE
+		Entity[] relationEntities = GetRelationEntities(relation);
+        if (IsReflexive(relation))
+            WriteLine(PrintPrimaryKeyReflexive(leftEntity, rightEntity, relation) + ",");
+        else
+		    WriteLine(PrintPrimaryKey(relationEntities) + ",");
+        
+        // FOREIGN RULES
+        WriteLine(PrintForeingRulesRelation(leftEntity, relation, true)+",");
+        WriteLine(PrintForeingRulesRelation(rightEntity, relation, false));
+
+        WriteLine(");\n");
+    }
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// [SQL REGULAR ATTRIBUTES] FUNCTION BLOCK
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // SQL ATTRIBUTES
+    //———————————————————————————————————————
+
+string PrintAttribute(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+    
+    string output = attr.Name + " " + GetSqlType(attr)+" ";
+
+    if (!attr.IsNullable)
+        output += "NOT NULL ";
+
+    if (!attr.AllowDuplicates && !(attr is AttributeKey))
+        output += "UNIQUE ";
+
+    output += GetConstraintChecks(attr) + " ";
+    return output.Trim();
+}
+
+    //———————————————————————————————————————
+    // SQL ATTRIBUTES (FOREIGN)
+    //———————————————————————————————————————
+
+string PrintAttributeForeign(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, Entity entity, Relation relation)
+{
+    
+    string output = attr.Name + " " + GetSqlType(attr)+" ";
+
+    if (!IsNullable(entity, relation))
+        output += "NOT NULL ";
+
+    if (!attr.AllowDuplicates && !(attr is AttributeKey))
+        output += "UNIQUE ";
+
+    output += GetConstraintChecks(attr) + " ";
+    return output.Trim();
+}
+
+    //———————————————————————————————————————
+    // SQL TYPE
+    //———————————————————————————————————————
+
+string GetSqlType(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+    string dt = attr.DataType.ToString();
+
+    if (dt == "String")
+        return GetStringType(attr);
+    else if (dt == "Integer")
+        return "INTEGER";
+    else if (dt == "Double")
+        return "DOUBLE";
+    else if (dt == "Date")
+        return "DATE";
+    else
+        return "WRONG";
+}
+
+    //—————————————————————————————————————————————
+    // TYPE OF STRING CONSTRAINT (length v. enum)
+    //—————————————————————————————————————————————
+
+string GetStringType(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+    if (attr.DomainConstraint is LenghtConstraint len)
+        return $"VARCHAR({len.Lenght})";
+
+    if (attr.DomainConstraint is EnumConstraint en)
+    {
+        string[] values = en.ValuesList.Split(',');
+        string enumValues = "";
+        for (int i = 0; i < values.Length; i++)
+        {
+            enumValues += "'" + values[i].Trim() + "'";
+            if (i < values.Length - 1) enumValues += ", ";
+        }
+        return $"ENUM({enumValues}) DEFAULT '{values[0].Trim()}'";
+    }
+
+    return "VARCHAR(20)";
+}
+
+    //——————————————————————————————————————— 
+    // SQL CONSTRAINT CHECKS
+    //———————————————————————————————————————
+
+string GetConstraintChecks(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+    if (attr.DomainConstraint is RangeConstraint rc)
+        return $"CHECK ({attr.Name} BETWEEN {rc.MinValue} AND {rc.MaxValue})";
+
+    if (attr.DomainConstraint is DateConstraint dc)
+    {
+        string minDate = dc.MinDate.ToString("yyyy-MM-dd");
+        string maxDate = dc.MaxDate.ToString("yyyy-MM-dd");
+        
+        return $"CHECK ({attr.Name} BETWEEN '{minDate}' AND '{maxDate}')";
+    }
+
+    return "";
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// [PRIMARY KEYS] FUNCTION BLOCK
+//———————————————————————————————————————
+
+	//———————————————————————————————————————
+	//	GET PRIMARY KEY
+	//———————————————————————————————————————
+
+Entity[] GetAttributeKeyEntities(Entity entity)
+{
+	System.Collections.Generic.List<Entity> entKey = new System.Collections.Generic.List<Entity>();
+
+	entKey.Add(entity);
+    Entity strong = GetStrongAssociate(entity);
+    if (strong != null)
+	    entKey.Add(strong);
+
+	return entKey.ToArray();
+}
+
+    //———————————————————————————————————————
+    // ASSOCIATED STRONG ENTITY
+    //———————————————————————————————————————
+
+Entity GetStrongAssociate(Entity weakEntity)
+{
+    if (!(weakEntity is WeakEntity))
+        return null;
+
+    foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(weakEntity))
+    {
+        if (left.Relation is WeakRelation weakRel)
+        {
+            Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(weakRel);
+            if (right != null)
+                return right.Right_Entity;
+        }
+    }
+
+    foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(weakEntity))
+    {
+        if (right.Relation is WeakRelation weakRel)
+        {
+            Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(weakRel);
+            if (left != null)
+                return left.Left_Entity;
+        }
+    }
+
+    return null;
+}
+
+    //———————————————————————————————————————
+    // PRIMARY KEYS
+    //———————————————————————————————————————
+
+String PrintPrimaryKey(Entity[] key)
+{
+    String output= "\tPRIMARY KEY (";
+    if(key.Length!=0)
+    {
+        for (int i = 0; i < key.Length; i++)
+        {
+            output+=(key[i].AttributeKey.Name);
+            if (i < key.Length - 1)
+                output+=(", ");
+        }
+    }
+        
+    output+=(")");
+    return output;
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// [REFLEXIVE ENTITIES] FUNCTION BLOCK
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ATTRIBUTES
+    //———————————————————————————————————————
+
+string PrintReflexive(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, Entity entity, Relation relation)
+{
+    string output = attr.Name + "_" + GetRole(entity, relation) + " " + GetSqlType(attr) + GetConstraintChecks(attr) + " ";
+
+    if (!IsNullable(entity, relation))
+        output += "NOT NULL ";
+
+    if (!attr.AllowDuplicates && !(attr is AttributeKey))
+        output += "UNIQUE ";
+
+    return output.Trim();
+}
+
+    //———————————————————————————————————————
+    // ROLES
+    //———————————————————————————————————————
+
+string GetRole(Entity foreign, Relation relation)
+{
+	Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+	Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+
+	if (left.Left_Entity == right.Right_Entity)
+	{
+		string left_cardinality = left.Left_Cardinality.ToString();
+        string right_cardinality = right.Right_Cardinality.ToString();
+		if (left_cardinality.CompareTo("ZeroToMany") == 0
+            || left_cardinality.CompareTo("OneToMany") == 0)
+			 return right.Right_Role;
+		else
+		{
+			return left.Left_Role;
+		}
+	}
+	else if (left.Left_Entity == foreign)
+	{
+		return left.Left_Role;
+	}
+	else
+	{
+		return right.Right_Role;
+	}
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// [FOREIGNERS] FUNCTION BLOCK
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // FOREIGN KEYS' CONSTRAINTS
+    //———————————————————————————————————————
+
+void PrintForeingRules(Entity[] foreignKeyEntities, Entity entity, bool isPrimaryKey)
+{
+    for (int i = 0; i < foreignKeyEntities.Length; i++)
+    {
+        AttributeKey key = foreignKeyEntities[i].AttributeKey;
+		Relation relation = GetForeignRelation(foreignKeyEntities[i], entity);
+		if (foreignKeyEntities[i] is WeakEntity weakEnt)
+		{
+			Entity strong = GetStrongAssociate(weakEnt);
+			AttributeKey strongKey = strong.AttributeKey;
+            if (isPrimaryKey)
+            {
+                if (weakEnt == entity)
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + "_" + GetRole(weakEnt, relation) + ", " + strongKey.Name + "_"  + GetRole(weakEnt, relation) + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ", " + strong.Name + ")\n\t\tON DELETE CASCADE\n\t\tON UPDATE CASCADE" );
+			    else
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + ", " + strongKey.Name + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ", " + strong.Name + ")\n\t\tON DELETE CASCADE\n\t\tON UPDATE CASCADE" );
+            }
+            else
+            {
+                if (weakEnt == entity)
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + "_" + GetRole(weakEnt, relation) + ", " + strongKey.Name + "_"  + GetRole(weakEnt, relation) + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ", " + strong.Name + ")" );
+			    else
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + ", " + strongKey.Name + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ", " + strong.Name + ")" );
+            }
+		}
+		else
+		{
+            if (isPrimaryKey)
+            {
+			    if (foreignKeyEntities[i] == entity)
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + "_" + GetRole(foreignKeyEntities[i], relation) + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ")\n\t\tON DELETE CASCADE\n\t\tON UPDATE CASCADE" );
+			    else
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ")\n\t\tON DELETE CASCADE\n\t\tON UPDATE CASCADE" );
+		    }
+            else
+            {
+                if (foreignKeyEntities[i] == entity)
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + "_" + GetRole(foreignKeyEntities[i], relation) + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ")" );
+			    else
+				    Write("\tCONSTRAINT\n\t\tFOREIGN KEY (" + key.Name + ")\n\t\tREFERENCES " + foreignKeyEntities[i].Name + " (" + key.Name + ")" );
+		    }
+        }
+		if (i <  foreignKeyEntities.Length -1)
+			WriteLine(",");
+    }
+}
+
+    //———————————————————————————————————————
+    // ALL FOREIGN ENTITIES
+    //———————————————————————————————————————
+Entity[] GetForeignEntities(Entity entity)
+{
+    System.Collections.Generic.List<Entity> keyEntities = new System.Collections.Generic.List<Entity>();
+
+    foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(entity))
+    {
+        if (!(right.Relation is WeakRelation))
+        {
+            Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(right.Relation);
+            string left_cardinality = left.Left_Cardinality.ToString();
+            string right_cardinality = right.Right_Cardinality.ToString();
+        
+            // R = 0..n 1..n / 0..1 1..1 = L
+            if((left_cardinality.CompareTo("ZeroToOne") == 0 
+		        || left_cardinality.CompareTo("OneToOne") == 0)
+            && (right_cardinality.CompareTo("ZeroToMany") == 0
+                || right_cardinality.CompareTo("OneToMany") == 0))
+            {
+                keyEntities.Add(left.Left_Entity);
+            }
+
+             // R = 0..1 / 1..1 0..1 = L
+            if ((left_cardinality.CompareTo("OneToOne") == 0 || left_cardinality.CompareTo("ZeroToOne") == 0)
+                && right_cardinality.CompareTo("ZeroToOne") == 0)
+                keyEntities.Add(left.Left_Entity);
+        }
+    }
+    foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(entity))
+    {
+        if (!(left.Relation is WeakRelation))
+        {
+            Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(left.Relation);
+            string left_cardinality = left.Left_Cardinality.ToString();
+            string right_cardinality = right.Right_Cardinality.ToString();
+
+             // L = 0..n 1..n / 0..1 1..1 = R
+            if((right_cardinality.CompareTo("ZeroToOne") == 0 
+		        || right_cardinality.CompareTo("OneToOne") == 0)
+            && (left_cardinality.CompareTo("ZeroToMany") == 0
+                || left_cardinality.CompareTo("OneToMany") == 0))
+            {
+                keyEntities.Add(right.Right_Entity);
+            }
+
+             // L = 0..1 / 1..1 = R
+            if (right_cardinality.CompareTo("OneToOne") == 0 && left_cardinality.CompareTo("ZeroToOne") == 0 )
+                keyEntities.Add(right.Right_Entity);
+        }
+    }   
+    return keyEntities.ToArray();
+}
+#>
+
+<#+
+//——————————————————————————————————————— 
+// [RELATIONS] FUNCTION BLOCK
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // REFLEXIVE RELATION
+    //———————————————————————————————————————
+
+bool IsReflexive(UPM_IPS.EARSRCNRRDERAWebBD.Relation relation)
+{
+    Entity[] entities = GetRelationEntities(relation);
+    
+    for (int i = 0; i < entities.Length; i++)
+    {
+        for (int j = 0; j < entities.Length; j++)
+        {
+            if (i != j && entities[i] == entities[j])
+                return true;
+        }
+    }
+
+    return false;
+}
+
+    //———————————————————————————————————————
+    // N:M REL COMPROBATION
+    //———————————————————————————————————————
+
+bool IsManyToMany(UPM_IPS.EARSRCNRRDERAWebBD.Relation relation)
+{
+    string left_cardinality = Left_Re_En.GetLinkToLeft_Entities(relation).Left_Cardinality.ToString();
+	string right_cardinality = Right_Re_En.GetLinkToRight_Entities(relation).Right_Cardinality.ToString();
+
+    return (left_cardinality.CompareTo("OneToMany") == 0 || left_cardinality.CompareTo("ZeroToMany") == 0)
+            && (right_cardinality.CompareTo("OneToMany") == 0 || right_cardinality.CompareTo("ZeroToMany") == 0);
+}
+
+	//———————————————————————————————————————
+	// FOREIGN NULLABLE
+	//———————————————————————————————————————
+
+bool IsNullable(Entity entity, Relation relation)
+{
+	Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+	Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+
+	string left_cardinality = left.Left_Cardinality.ToString();
+	string right_cardinality = right.Right_Cardinality.ToString();
+
+	if(IsReflexive(relation))
+		return !(right_cardinality.CompareTo("OneToOne") == 0
+				|| left_cardinality.CompareTo("OneToOne") == 0);
+	else if (left.Left_Entity == entity)
+		return !(right_cardinality.CompareTo("OneToOne") == 0);
+	else
+		return !(left_cardinality.CompareTo("OneToOne") == 0);
+}
+
+	//———————————————————————————————————————
+	// KEY OF ENTITIES
+	//———————————————————————————————————————
+
+void PrintKeyEntitiesNM(Entity entity, bool isLeft, Relation relation)
+{
+	if (entity is WeakEntity weakEnt)
+	{
+		Entity strong = GetStrongAssociate(weakEnt);
+		if (IsReflexive(relation))
+		{
+			WriteLine("\t" + PrintReflexiveNM(weakEnt.AttributeKey, isLeft, relation) + ",");
+			WriteLine("\t" + PrintReflexiveNM(strong.AttributeKey, isLeft, relation) + ",");
+		}
+		else
+		{
+			WriteLine("\t" + PrintAttribute(weakEnt.AttributeKey) + ",");
+			WriteLine("\t" + PrintAttribute(strong.AttributeKey) + ",");
+		}
+	}
+	else
+	{
+		if (IsReflexive(relation))
+			WriteLine("\t" + PrintReflexiveNM(entity.AttributeKey, isLeft, relation) + ",");
+		else
+			WriteLine("\t" + PrintAttribute(entity.AttributeKey) + ",");
+	}
+}
+
+	//———————————————————————————————————————
+	//	FORMAT ATTR WITH ROLES
+	//———————————————————————————————————————
+
+string PrintReflexiveNM(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, bool isLeft, Relation rel)
+{
+    string output = attr.Name + "_" + GetRoleNM(rel, isLeft) + " " + GetSqlType(attr) + GetConstraintChecks(attr) + " ";
+
+    if (!attr.IsNullable)
+        output += "NOT NULL ";
+
+    if (!attr.AllowDuplicates && !(attr is AttributeKey))
+        output += "UNIQUE ";
+
+    return output.Trim();
+}
+
+	//———————————————————————————————————————
+	// GET ROLE (N:M)
+	//———————————————————————————————————————
+
+string GetRoleNM(Relation relation, bool isLeft)
+{
+	if (isLeft)
+		return Left_Re_En.GetLinkToLeft_Entities(relation).Left_Role;
+    return Right_Re_En.GetLinkToRight_Entities(relation).Right_Role;
+}
+
+    //———————————————————————————————————————
+    // INVOLVED ENTITIES
+    //———————————————————————————————————————
+    
+Entity[] GetRelationEntities(Relation relation)
+{
+    System.Collections.Generic.List<Entity> relationEntities = new System.Collections.Generic.List<Entity>();
+
+    Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+    Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+
+    relationEntities.Add(left.Left_Entity);
+
+    Entity strong = GetStrongAssociate(left.Left_Entity);
+	if (strong != null)
+		relationEntities.Add(strong);
+	
+	relationEntities.Add(right.Right_Entity);
+    strong = GetStrongAssociate(right.Right_Entity);
+	if (strong != null)
+		relationEntities.Add(strong);
+    
+    return relationEntities.ToArray();
+}
+
+	//———————————————————————————————————————
+	// PRIMARY KEY RULE WITH ROLES
+	//———————————————————————————————————————
+
+string PrintPrimaryKeyReflexive(Entity left, Entity right, Relation relation)
+{
+	string output = "\tPRIMARY KEY (";
+	if (left is WeakEntity)
+	{
+		Entity strong = GetStrongAssociate(left);
+		output += left.AttributeKey.Name + "_" + GetRoleNM(relation, true) + ", ";
+		output += strong.AttributeKey.Name + "_" + GetRoleNM(relation, true);
+	}
+	else
+		output += left.AttributeKey.Name + "_" + GetRoleNM(relation, true);
+	output += ", ";
+	if (right is WeakEntity)
+	{
+		Entity strong = GetStrongAssociate(right);
+		output += right.AttributeKey.Name + "_" + GetRoleNM(relation, false) + ", ";
+		output += strong.AttributeKey.Name + "_" + GetRoleNM(relation, false);
+	}
+	else
+		output += right.AttributeKey.Name + "_" + GetRoleNM(relation, false);
+	return output + ")";
+}
+
+	//———————————————————————————————————————
+	// FOREIGN RULES NM
+	//———————————————————————————————————————
+
+string PrintForeingRulesRelation(Entity ent, Relation relation, bool isLeft)
+{
+	string output = "\tCONSTRAINT\n\t\tFOREIGN KEY (";
+	string foreignKey = "";
+	if (IsReflexive(relation))
+	{
+		if (ent is WeakEntity)
+		{
+			Entity strong = GetStrongAssociate(ent);
+			foreignKey += ent.AttributeKey.Name + "_" + GetRoleNM(relation, isLeft) + ", ";
+			foreignKey += strong.AttributeKey.Name + "_" + GetRoleNM(relation, isLeft);
+		}
+		else
+			foreignKey += ent.AttributeKey.Name + "_" + GetRoleNM(relation, isLeft);
+	}
+	else
+	{
+		if (ent is WeakEntity)
+		{
+			Entity strong = GetStrongAssociate(ent);
+			foreignKey += ent.AttributeKey.Name + ", ";
+			foreignKey += strong.AttributeKey.Name;
+		}
+		else
+			foreignKey += ent.AttributeKey.Name;
+	}
+	return output +  foreignKey + ")\n\t\tREFERENCES " + ent.Name + " (" + foreignKey
+		+ ")\n\t\tON DELETE CASCADE\n\t\tON UPDATE CASCADE";
+}
+
+	//———————————————————————————————————————
+	// GET RELATION OF 2 ENTITIES
+	//———————————————————————————————————————
+
+Relation GetForeignRelation(Entity first, Entity last)
+{
+  	foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(first))
+    {
+        if (!(left.Relation is WeakRelation))
+        {
+            Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(left.Relation);
+            Entity right_entity = right.Right_Entity;
+			if (right_entity == last)
+				return right.Relation;
+        }
+    }
+
+    foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(first))
+    {
+        if (!(right.Relation is WeakRelation))
+        {
+            Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(right.Relation);
+            Entity left_entity = left.Left_Entity;
+			if (left_entity == last)
+				return left.Relation;
+        }
+    }  
+    return null;
+}
+#>

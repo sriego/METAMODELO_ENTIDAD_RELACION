@@ -1,0 +1,1579 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBDDomainModel.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBD</value>
+    <comment>Description for DslLibrary &apos;EARSRCNRRDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBDDomainModel.DisplayName" xml:space="preserve">
+    <value>EARSRCNRRDERAWebBD</value>
+    <comment>DisplayName for DslLibrary &apos;EARSRCNRRDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBD.Description" xml:space="preserve">
+    <value>The root in which all other elements are embedded. Appears as a diagram.</value>
+    <comment>Description for DomainClass &apos;CanvasDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBD.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>DisplayName for DomainClass &apos;CanvasDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBD/solutionDERAWebBD.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBD.Solution DERAWeb BD</value>
+    <comment>Description for DomainProperty &apos;solutionDERAWebBD&apos; on DomainClass &apos;CanvasDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBD/solutionDERAWebBD.DisplayName" xml:space="preserve">
+    <value>Solution DERAWeb BD</value>
+    <comment>DisplayName for DomainProperty &apos;solutionDERAWebBD&apos; on DomainClass &apos;CanvasDERAWebBD&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Entity</value>
+    <comment>Description for DomainClass &apos;Entity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Entity.DisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>DisplayName for DomainClass &apos;Entity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Entity/Name.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Entity.Name</value>
+    <comment>Description for DomainProperty &apos;Name&apos; on DomainClass &apos;Entity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Entity/Name.DisplayName" xml:space="preserve">
+    <value>Name</value>
+    <comment>DisplayName for DomainProperty &apos;Name&apos; on DomainClass &apos;Entity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Attribute</value>
+    <comment>Description for DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute.DisplayName" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>DisplayName for DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/Name.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Attribute.Name</value>
+    <comment>Description for DomainProperty &apos;Name&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/Name.DisplayName" xml:space="preserve">
+    <value>Name</value>
+    <comment>DisplayName for DomainProperty &apos;Name&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/DataType.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Attribute.Data Type</value>
+    <comment>Description for DomainProperty &apos;DataType&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/DataType.DisplayName" xml:space="preserve">
+    <value>Data Type</value>
+    <comment>DisplayName for DomainProperty &apos;DataType&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/IsNullable.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Attribute.Is Nullable</value>
+    <comment>Description for DomainProperty &apos;IsNullable&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/IsNullable.DisplayName" xml:space="preserve">
+    <value>Is Nullable</value>
+    <comment>DisplayName for DomainProperty &apos;IsNullable&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/AllowDuplicates.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Attribute.Allow Duplicates</value>
+    <comment>Description for DomainProperty &apos;AllowDuplicates&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Attribute/AllowDuplicates.DisplayName" xml:space="preserve">
+    <value>Allow Duplicates</value>
+    <comment>DisplayName for DomainProperty &apos;AllowDuplicates&apos; on DomainClass &apos;Attribute&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntity</value>
+    <comment>Description for DomainClass &apos;AttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntity.DisplayName" xml:space="preserve">
+    <value>Attribute Entity</value>
+    <comment>DisplayName for DomainClass &apos;AttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Relation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Relation</value>
+    <comment>Description for DomainClass &apos;Relation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Relation.DisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>DisplayName for DomainClass &apos;Relation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Relation/Name.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Relation.Name</value>
+    <comment>Description for DomainProperty &apos;Name&apos; on DomainClass &apos;Relation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Relation/Name.DisplayName" xml:space="preserve">
+    <value>Name</value>
+    <comment>DisplayName for DomainProperty &apos;Name&apos; on DomainClass &apos;Relation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeKey.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeKey</value>
+    <comment>Description for DomainClass &apos;AttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeKey.DisplayName" xml:space="preserve">
+    <value>Attribute Key</value>
+    <comment>DisplayName for DomainClass &apos;AttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelation</value>
+    <comment>Description for DomainClass &apos;AttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelation.DisplayName" xml:space="preserve">
+    <value>Attribute Relation</value>
+    <comment>DisplayName for DomainClass &apos;AttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DomainConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DomainConstraint</value>
+    <comment>Description for DomainClass &apos;DomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DomainConstraint.DisplayName" xml:space="preserve">
+    <value>Domain Constraint</value>
+    <comment>DisplayName for DomainClass &apos;DomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint</value>
+    <comment>Description for DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint.DisplayName" xml:space="preserve">
+    <value>Range Constraint</value>
+    <comment>DisplayName for DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint/MinValue.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint.Min Value</value>
+    <comment>Description for DomainProperty &apos;MinValue&apos; on DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint/MinValue.DisplayName" xml:space="preserve">
+    <value>Min Value</value>
+    <comment>DisplayName for DomainProperty &apos;MinValue&apos; on DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint/MaxValue.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint.Max Value</value>
+    <comment>Description for DomainProperty &apos;MaxValue&apos; on DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RangeConstraint/MaxValue.DisplayName" xml:space="preserve">
+    <value>Max Value</value>
+    <comment>DisplayName for DomainProperty &apos;MaxValue&apos; on DomainClass &apos;RangeConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EnumConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EnumConstraint</value>
+    <comment>Description for DomainClass &apos;EnumConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EnumConstraint.DisplayName" xml:space="preserve">
+    <value>Enum Constraint</value>
+    <comment>DisplayName for DomainClass &apos;EnumConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EnumConstraint/ValuesList.Description" xml:space="preserve">
+    <value>Enum List. separated by commas</value>
+    <comment>Description for DomainProperty &apos;ValuesList&apos; on DomainClass &apos;EnumConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EnumConstraint/ValuesList.DisplayName" xml:space="preserve">
+    <value>Values List</value>
+    <comment>DisplayName for DomainProperty &apos;ValuesList&apos; on DomainClass &apos;EnumConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint</value>
+    <comment>Description for DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint.DisplayName" xml:space="preserve">
+    <value>Date Constraint</value>
+    <comment>DisplayName for DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint/MinDate.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint.Min Date</value>
+    <comment>Description for DomainProperty &apos;MinDate&apos; on DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint/MinDate.DisplayName" xml:space="preserve">
+    <value>Min Date</value>
+    <comment>DisplayName for DomainProperty &apos;MinDate&apos; on DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint/MaxDate.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint.Max Date</value>
+    <comment>Description for DomainProperty &apos;MaxDate&apos; on DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DateConstraint/MaxDate.DisplayName" xml:space="preserve">
+    <value>Max Date</value>
+    <comment>DisplayName for DomainProperty &apos;MaxDate&apos; on DomainClass &apos;DateConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle</value>
+    <comment>Description for DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.DisplayName" xml:space="preserve">
+    <value>Portal Style</value>
+    <comment>DisplayName for DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/BackgroundColor.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Background Color</value>
+    <comment>Description for DomainProperty &apos;BackgroundColor&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/BackgroundColor.DisplayName" xml:space="preserve">
+    <value>Background Color</value>
+    <comment>DisplayName for DomainProperty &apos;BackgroundColor&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleText.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Title Text</value>
+    <comment>Description for DomainProperty &apos;TitleText&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleText.DisplayName" xml:space="preserve">
+    <value>Title Text</value>
+    <comment>DisplayName for DomainProperty &apos;TitleText&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleColor.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Title Color</value>
+    <comment>Description for DomainProperty &apos;TitleColor&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleColor.DisplayName" xml:space="preserve">
+    <value>Title Color</value>
+    <comment>DisplayName for DomainProperty &apos;TitleColor&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleSize.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Title Size</value>
+    <comment>Description for DomainProperty &apos;TitleSize&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleSize.DisplayName" xml:space="preserve">
+    <value>Title Size</value>
+    <comment>DisplayName for DomainProperty &apos;TitleSize&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleFont.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Title Font</value>
+    <comment>Description for DomainProperty &apos;TitleFont&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleFont.DisplayName" xml:space="preserve">
+    <value>Title Font</value>
+    <comment>DisplayName for DomainProperty &apos;TitleFont&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleAlignment.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle.Title Alignment</value>
+    <comment>Description for DomainProperty &apos;TitleAlignment&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyle/TitleAlignment.DisplayName" xml:space="preserve">
+    <value>Title Alignment</value>
+    <comment>DisplayName for DomainProperty &apos;TitleAlignment&apos; on DomainClass &apos;PortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyle</value>
+    <comment>Description for DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.DisplayName" xml:space="preserve">
+    <value>Page Style</value>
+    <comment>DisplayName for DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleColor.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.Title Color</value>
+    <comment>Description for DomainProperty &apos;TitleColor&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleColor.DisplayName" xml:space="preserve">
+    <value>Title Color</value>
+    <comment>DisplayName for DomainProperty &apos;TitleColor&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleSize.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.Title Size</value>
+    <comment>Description for DomainProperty &apos;TitleSize&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleSize.DisplayName" xml:space="preserve">
+    <value>Title Size</value>
+    <comment>DisplayName for DomainProperty &apos;TitleSize&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleFont.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.Title Font</value>
+    <comment>Description for DomainProperty &apos;TitleFont&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleFont.DisplayName" xml:space="preserve">
+    <value>Title Font</value>
+    <comment>DisplayName for DomainProperty &apos;TitleFont&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleAlignment.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyle.Title Alignment</value>
+    <comment>Description for DomainProperty &apos;TitleAlignment&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyle/TitleAlignment.DisplayName" xml:space="preserve">
+    <value>Title Alignment</value>
+    <comment>DisplayName for DomainProperty &apos;TitleAlignment&apos; on DomainClass &apos;PageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle</value>
+    <comment>Description for DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.DisplayName" xml:space="preserve">
+    <value>Field Style</value>
+    <comment>DisplayName for DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelColor.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Label Color</value>
+    <comment>Description for DomainProperty &apos;LabelColor&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelColor.DisplayName" xml:space="preserve">
+    <value>Label Color</value>
+    <comment>DisplayName for DomainProperty &apos;LabelColor&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelSize.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Label Size</value>
+    <comment>Description for DomainProperty &apos;LabelSize&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelSize.DisplayName" xml:space="preserve">
+    <value>Label Size</value>
+    <comment>DisplayName for DomainProperty &apos;LabelSize&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelFont.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Label Font</value>
+    <comment>Description for DomainProperty &apos;LabelFont&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelFont.DisplayName" xml:space="preserve">
+    <value>Label Font</value>
+    <comment>DisplayName for DomainProperty &apos;LabelFont&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelAlignment.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Label Alignment</value>
+    <comment>Description for DomainProperty &apos;LabelAlignment&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/LabelAlignment.DisplayName" xml:space="preserve">
+    <value>Label Alignment</value>
+    <comment>DisplayName for DomainProperty &apos;LabelAlignment&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/InputFormat.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle.Input Format</value>
+    <comment>Description for DomainProperty &apos;InputFormat&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyle/InputFormat.DisplayName" xml:space="preserve">
+    <value>Input Format</value>
+    <comment>DisplayName for DomainProperty &apos;InputFormat&apos; on DomainClass &apos;FieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakEntity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.WeakEntity</value>
+    <comment>Description for DomainClass &apos;WeakEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakEntity.DisplayName" xml:space="preserve">
+    <value>Weak Entity</value>
+    <comment>DisplayName for DomainClass &apos;WeakEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.StrongEntity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.StrongEntity</value>
+    <comment>Description for DomainClass &apos;StrongEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.StrongEntity.DisplayName" xml:space="preserve">
+    <value>Strong Entity</value>
+    <comment>DisplayName for DomainClass &apos;StrongEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakRelation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.WeakRelation</value>
+    <comment>Description for DomainClass &apos;WeakRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakRelation.DisplayName" xml:space="preserve">
+    <value>Weak Relation</value>
+    <comment>DisplayName for DomainClass &apos;WeakRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint</value>
+    <comment>Description for DomainClass &apos;LenghtConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint.DisplayName" xml:space="preserve">
+    <value>Lenght Constraint</value>
+    <comment>DisplayName for DomainClass &apos;LenghtConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint/Lenght.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint.Lenght</value>
+    <comment>Description for DomainProperty &apos;Lenght&apos; on DomainClass &apos;LenghtConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LenghtConstraint/Lenght.DisplayName" xml:space="preserve">
+    <value>Lenght</value>
+    <comment>DisplayName for DomainProperty &apos;Lenght&apos; on DomainClass &apos;LenghtConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities</value>
+    <comment>Description for DomainClass &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BDHas Entities</value>
+    <comment>DisplayName for DomainClass &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/CanvasDERAWebBD.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities.CanvasDERAWebBD</value>
+    <comment>Description for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/CanvasDERAWebBD.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>DisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/CanvasDERAWebBD.PropertyDisplayName" xml:space="preserve">
+    <value>Entities</value>
+    <comment>PropertyDisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities.Entity</value>
+    <comment>Description for DomainRole &apos;Entity&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/Entity.DisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>DisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasEntities/Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;CanvasDERAWebBDHasEntities&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations</value>
+    <comment>Description for DomainClass &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BDHas Relations</value>
+    <comment>DisplayName for DomainClass &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/CanvasDERAWebBD.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations.CanvasDERAWebBD</value>
+    <comment>Description for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/CanvasDERAWebBD.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>DisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/CanvasDERAWebBD.PropertyDisplayName" xml:space="preserve">
+    <value>Relations</value>
+    <comment>PropertyDisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/Relation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations.Relation</value>
+    <comment>Description for DomainRole &apos;Relation&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/Relation.DisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>DisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasRelations/Relation.PropertyDisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;CanvasDERAWebBDHasRelations&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En</value>
+    <comment>Description for DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.DisplayName" xml:space="preserve">
+    <value>Left_ Re_ En</value>
+    <comment>DisplayName for DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Cardinality.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Cardinality</value>
+    <comment>Description for DomainProperty &apos;Left_Cardinality&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Cardinality.DisplayName" xml:space="preserve">
+    <value>Cardinality</value>
+    <comment>DisplayName for DomainProperty &apos;Left_Cardinality&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Role.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Role</value>
+    <comment>Description for DomainProperty &apos;Left_Role&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Role.DisplayName" xml:space="preserve">
+    <value>Role</value>
+    <comment>DisplayName for DomainProperty &apos;Left_Role&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_CardinalityCalc.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Left_ Cardinality Calc</value>
+    <comment>Description for DomainProperty &apos;Left_CardinalityCalc&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_CardinalityCalc.DisplayName" xml:space="preserve">
+    <value>Left_ Cardinality Calc</value>
+    <comment>DisplayName for DomainProperty &apos;Left_CardinalityCalc&apos; on DomainClass &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Relation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Relation</value>
+    <comment>Description for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Relation.DisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>DisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Relation.PropertyDisplayName" xml:space="preserve">
+    <value>Left_ Entities</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En.Left_Entity</value>
+    <comment>Description for DomainRole &apos;Left_Entity&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Entity.DisplayName" xml:space="preserve">
+    <value>Left_ Entity</value>
+    <comment>DisplayName for DomainRole &apos;Left_Entity&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Left_Re_En/Left_Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Left_ Relations</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Left_Entity&apos; on DomainRelationship &apos;Left_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En</value>
+    <comment>Description for DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.DisplayName" xml:space="preserve">
+    <value>Right_ Re_ En</value>
+    <comment>DisplayName for DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Cardinality.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Cardinality</value>
+    <comment>Description for DomainProperty &apos;Right_Cardinality&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Cardinality.DisplayName" xml:space="preserve">
+    <value>Cardinality</value>
+    <comment>DisplayName for DomainProperty &apos;Right_Cardinality&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Role.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Role</value>
+    <comment>Description for DomainProperty &apos;Right_Role&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Role.DisplayName" xml:space="preserve">
+    <value>Role</value>
+    <comment>DisplayName for DomainProperty &apos;Right_Role&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_CardinalityCalc.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Right_ Cardinality Calc</value>
+    <comment>Description for DomainProperty &apos;Right_CardinalityCalc&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_CardinalityCalc.DisplayName" xml:space="preserve">
+    <value>Right_ Cardinality Calc</value>
+    <comment>DisplayName for DomainProperty &apos;Right_CardinalityCalc&apos; on DomainClass &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Relation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Relation</value>
+    <comment>Description for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Relation.DisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>DisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Relation.PropertyDisplayName" xml:space="preserve">
+    <value>Right_ Entities</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En.Right_Entity</value>
+    <comment>Description for DomainRole &apos;Right_Entity&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Entity.DisplayName" xml:space="preserve">
+    <value>Right_ Entity</value>
+    <comment>DisplayName for DomainRole &apos;Right_Entity&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.Right_Re_En/Right_Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Right_ Relations</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Right_Entity&apos; on DomainRelationship &apos;Right_Re_En&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint</value>
+    <comment>Description for DomainClass &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint.DisplayName" xml:space="preserve">
+    <value>Attribute Has Domain Constraint</value>
+    <comment>DisplayName for DomainClass &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/Attribute.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint.Attribute</value>
+    <comment>Description for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/Attribute.DisplayName" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>DisplayName for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/Attribute.PropertyDisplayName" xml:space="preserve">
+    <value>Domain Constraint</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/DomainConstraint.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint.DomainConstraint</value>
+    <comment>Description for DomainRole &apos;DomainConstraint&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/DomainConstraint.DisplayName" xml:space="preserve">
+    <value>Domain Constraint</value>
+    <comment>DisplayName for DomainRole &apos;DomainConstraint&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasDomainConstraint/DomainConstraint.PropertyDisplayName" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>PropertyDisplayName for DomainRole &apos;DomainConstraint&apos; on DomainRelationship &apos;AttributeHasDomainConstraint&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle</value>
+    <comment>Description for DomainClass &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BDHas Portal Style</value>
+    <comment>DisplayName for DomainClass &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/CanvasDERAWebBD.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle.CanvasDERAWebBD</value>
+    <comment>Description for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/CanvasDERAWebBD.DisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>DisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/CanvasDERAWebBD.PropertyDisplayName" xml:space="preserve">
+    <value>Portal Style</value>
+    <comment>PropertyDisplayName for DomainRole &apos;CanvasDERAWebBD&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/PortalStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle.PortalStyle</value>
+    <comment>Description for DomainRole &apos;PortalStyle&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/PortalStyle.DisplayName" xml:space="preserve">
+    <value>Portal Style</value>
+    <comment>DisplayName for DomainRole &apos;PortalStyle&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CanvasDERAWebBDHasPortalStyle/PortalStyle.PropertyDisplayName" xml:space="preserve">
+    <value>Canvas DERAWeb BD</value>
+    <comment>PropertyDisplayName for DomainRole &apos;PortalStyle&apos; on DomainRelationship &apos;CanvasDERAWebBDHasPortalStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle</value>
+    <comment>Description for DomainClass &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle.DisplayName" xml:space="preserve">
+    <value>Entity Has Page Style</value>
+    <comment>DisplayName for DomainClass &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle.Entity</value>
+    <comment>Description for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/Entity.DisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>DisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Page Style</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/PageStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle.PageStyle</value>
+    <comment>Description for DomainRole &apos;PageStyle&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/PageStyle.DisplayName" xml:space="preserve">
+    <value>Page Style</value>
+    <comment>DisplayName for DomainRole &apos;PageStyle&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasPageStyle/PageStyle.PropertyDisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>PropertyDisplayName for DomainRole &apos;PageStyle&apos; on DomainRelationship &apos;EntityHasPageStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle</value>
+    <comment>Description for DomainClass &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle.DisplayName" xml:space="preserve">
+    <value>Attribute Has Field Style</value>
+    <comment>DisplayName for DomainClass &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/Attribute.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle.Attribute</value>
+    <comment>Description for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/Attribute.DisplayName" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>DisplayName for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/Attribute.PropertyDisplayName" xml:space="preserve">
+    <value>Field Style</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Attribute&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/FieldStyle.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle.FieldStyle</value>
+    <comment>Description for DomainRole &apos;FieldStyle&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/FieldStyle.DisplayName" xml:space="preserve">
+    <value>Field Style</value>
+    <comment>DisplayName for DomainRole &apos;FieldStyle&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeHasFieldStyle/FieldStyle.PropertyDisplayName" xml:space="preserve">
+    <value>Attribute</value>
+    <comment>PropertyDisplayName for DomainRole &apos;FieldStyle&apos; on DomainRelationship &apos;AttributeHasFieldStyle&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity</value>
+    <comment>Description for DomainClass &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity.DisplayName" xml:space="preserve">
+    <value>Entity Has Attribute Entity</value>
+    <comment>DisplayName for DomainClass &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity.Entity</value>
+    <comment>Description for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/Entity.DisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>DisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Attribute Entity</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/AttributeEntity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity.AttributeEntity</value>
+    <comment>Description for DomainRole &apos;AttributeEntity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/AttributeEntity.DisplayName" xml:space="preserve">
+    <value>Attribute Entity</value>
+    <comment>DisplayName for DomainRole &apos;AttributeEntity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeEntity/AttributeEntity.PropertyDisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>PropertyDisplayName for DomainRole &apos;AttributeEntity&apos; on DomainRelationship &apos;EntityHasAttributeEntity&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation</value>
+    <comment>Description for DomainClass &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation.DisplayName" xml:space="preserve">
+    <value>Relation Has Attribute Relation</value>
+    <comment>DisplayName for DomainClass &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/Relation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation.Relation</value>
+    <comment>Description for DomainRole &apos;Relation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/Relation.DisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>DisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/Relation.PropertyDisplayName" xml:space="preserve">
+    <value>Attribute Relation</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Relation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/AttributeRelation.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation.AttributeRelation</value>
+    <comment>Description for DomainRole &apos;AttributeRelation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/AttributeRelation.DisplayName" xml:space="preserve">
+    <value>Attribute Relation</value>
+    <comment>DisplayName for DomainRole &apos;AttributeRelation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationHasAttributeRelation/AttributeRelation.PropertyDisplayName" xml:space="preserve">
+    <value>Relation</value>
+    <comment>PropertyDisplayName for DomainRole &apos;AttributeRelation&apos; on DomainRelationship &apos;RelationHasAttributeRelation&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey</value>
+    <comment>Description for DomainClass &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey.DisplayName" xml:space="preserve">
+    <value>Entity Has Attribute Key</value>
+    <comment>DisplayName for DomainClass &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/Entity.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey.Entity</value>
+    <comment>Description for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/Entity.DisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>DisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/Entity.PropertyDisplayName" xml:space="preserve">
+    <value>Attribute Key</value>
+    <comment>PropertyDisplayName for DomainRole &apos;Entity&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/AttributeKey.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey.AttributeKey</value>
+    <comment>Description for DomainRole &apos;AttributeKey&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/AttributeKey.DisplayName" xml:space="preserve">
+    <value>Attribute Key</value>
+    <comment>DisplayName for DomainRole &apos;AttributeKey&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EntityHasAttributeKey/AttributeKey.PropertyDisplayName" xml:space="preserve">
+    <value>Entity</value>
+    <comment>PropertyDisplayName for DomainRole &apos;AttributeKey&apos; on DomainRelationship &apos;EntityHasAttributeKey&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/ZeroToMany.DisplayName" xml:space="preserve">
+    <value>ZeroToMany</value>
+    <comment>Display name for EnumerationLiteral &apos;ZeroToMany&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/ZeroToMany.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum.ZeroToMany</value>
+    <comment>Description for EnumerationLiteral &apos;ZeroToMany&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/ZeroToOne.DisplayName" xml:space="preserve">
+    <value>ZeroToOne</value>
+    <comment>Display name for EnumerationLiteral &apos;ZeroToOne&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/ZeroToOne.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum.ZeroToOne</value>
+    <comment>Description for EnumerationLiteral &apos;ZeroToOne&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/OneToMany.DisplayName" xml:space="preserve">
+    <value>OneToMany</value>
+    <comment>Display name for EnumerationLiteral &apos;OneToMany&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/OneToMany.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum.OneToMany</value>
+    <comment>Description for EnumerationLiteral &apos;OneToMany&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/OneToOne.DisplayName" xml:space="preserve">
+    <value>OneToOne</value>
+    <comment>Display name for EnumerationLiteral &apos;OneToOne&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum/OneToOne.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.CardinalityEnum.OneToOne</value>
+    <comment>Description for EnumerationLiteral &apos;OneToOne&apos; on DomainEnumeration &apos;CardinalityEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Integer.DisplayName" xml:space="preserve">
+    <value>Integer</value>
+    <comment>Display name for EnumerationLiteral &apos;Integer&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Integer.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum.Integer</value>
+    <comment>Description for EnumerationLiteral &apos;Integer&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Double.DisplayName" xml:space="preserve">
+    <value>Double</value>
+    <comment>Display name for EnumerationLiteral &apos;Double&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Double.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum.Double</value>
+    <comment>Description for EnumerationLiteral &apos;Double&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Date.DisplayName" xml:space="preserve">
+    <value>Date</value>
+    <comment>Display name for EnumerationLiteral &apos;Date&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/Date.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum.Date</value>
+    <comment>Description for EnumerationLiteral &apos;Date&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/String.DisplayName" xml:space="preserve">
+    <value>String</value>
+    <comment>Display name for EnumerationLiteral &apos;String&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum/String.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DataTypesEnum.String</value>
+    <comment>Description for EnumerationLiteral &apos;String&apos; on DomainEnumeration &apos;DataTypesEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Left.DisplayName" xml:space="preserve">
+    <value>Left</value>
+    <comment>Display name for EnumerationLiteral &apos;Left&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Left.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum.Left</value>
+    <comment>Description for EnumerationLiteral &apos;Left&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Center.DisplayName" xml:space="preserve">
+    <value>Center</value>
+    <comment>Display name for EnumerationLiteral &apos;Center&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Center.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum.Center</value>
+    <comment>Description for EnumerationLiteral &apos;Center&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Right.DisplayName" xml:space="preserve">
+    <value>Right</value>
+    <comment>Display name for EnumerationLiteral &apos;Right&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum/Right.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AlignmentEnum.Right</value>
+    <comment>Description for EnumerationLiteral &apos;Right&apos; on DomainEnumeration &apos;AlignmentEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/TextBox.DisplayName" xml:space="preserve">
+    <value>TextBox</value>
+    <comment>Display name for EnumerationLiteral &apos;TextBox&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/TextBox.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum.TextBox</value>
+    <comment>Description for EnumerationLiteral &apos;TextBox&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/TextArea.DisplayName" xml:space="preserve">
+    <value>TextArea</value>
+    <comment>Display name for EnumerationLiteral &apos;TextArea&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/TextArea.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum.TextArea</value>
+    <comment>Description for EnumerationLiteral &apos;TextArea&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/Checkbox.DisplayName" xml:space="preserve">
+    <value>Checkbox</value>
+    <comment>Display name for EnumerationLiteral &apos;Checkbox&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/Checkbox.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum.Checkbox</value>
+    <comment>Description for EnumerationLiteral &apos;Checkbox&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/RadioButton.DisplayName" xml:space="preserve">
+    <value>RadioButton</value>
+    <comment>Display name for EnumerationLiteral &apos;RadioButton&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/RadioButton.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum.RadioButton</value>
+    <comment>Description for EnumerationLiteral &apos;RadioButton&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/DropdownList.DisplayName" xml:space="preserve">
+    <value>DropdownList</value>
+    <comment>Display name for EnumerationLiteral &apos;DropdownList&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum/DropdownList.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.InputTypeEnum.DropdownList</value>
+    <comment>Description for EnumerationLiteral &apos;DropdownList&apos; on DomainEnumeration &apos;InputTypeEnum&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntityView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntityView</value>
+    <comment>Description for DomainClass &apos;AttributeEntityView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeEntityView.DisplayName" xml:space="preserve">
+    <value>Attribute Entity View</value>
+    <comment>DisplayName for DomainClass &apos;AttributeEntityView&apos;</comment>
+  </data>
+  <data name="AttributeEntityViewnameDecDefaultText" xml:space="preserve">
+    <value>nameDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="AttributeEntityViewdataTypeDecDefaultText" xml:space="preserve">
+    <value>dataTypeDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.RelationView</value>
+    <comment>Description for DomainClass &apos;RelationView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.RelationView.DisplayName" xml:space="preserve">
+    <value>Relation View</value>
+    <comment>DisplayName for DomainClass &apos;RelationView&apos;</comment>
+  </data>
+  <data name="RelationViewnameDecDefaultText" xml:space="preserve">
+    <value>nameDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeKeyView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeKeyView</value>
+    <comment>Description for DomainClass &apos;AttributeKeyView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeKeyView.DisplayName" xml:space="preserve">
+    <value>Attribute Key View</value>
+    <comment>DisplayName for DomainClass &apos;AttributeKeyView&apos;</comment>
+  </data>
+  <data name="AttributeKeyViewnameDecDefaultText" xml:space="preserve">
+    <value>nameDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="AttributeKeyViewdataTypeDecDefaultText" xml:space="preserve">
+    <value>dataTypeDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelationView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelationView</value>
+    <comment>Description for DomainClass &apos;AttributeRelationView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.AttributeRelationView.DisplayName" xml:space="preserve">
+    <value>Attribute Relation View</value>
+    <comment>DisplayName for DomainClass &apos;AttributeRelationView&apos;</comment>
+  </data>
+  <data name="AttributeRelationViewnameDecDefaultText" xml:space="preserve">
+    <value>nameDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="AttributeRelationViewdataTypeDecDefaultText" xml:space="preserve">
+    <value>dataTypeDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyleView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PortalStyleView</value>
+    <comment>Description for DomainClass &apos;PortalStyleView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PortalStyleView.DisplayName" xml:space="preserve">
+    <value>Portal Style View</value>
+    <comment>DisplayName for DomainClass &apos;PortalStyleView&apos;</comment>
+  </data>
+  <data name="PortalStyleViewLabelDecoratorDefaultText" xml:space="preserve">
+    <value>PORTAL STYLE CONFIG</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyleView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.PageStyleView</value>
+    <comment>Description for DomainClass &apos;PageStyleView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.PageStyleView.DisplayName" xml:space="preserve">
+    <value>Page Style View</value>
+    <comment>DisplayName for DomainClass &apos;PageStyleView&apos;</comment>
+  </data>
+  <data name="PageStyleViewLabelDecoratorDefaultText" xml:space="preserve">
+    <value>PAGE STYLE CONFIG</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyleView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.FieldStyleView</value>
+    <comment>Description for DomainClass &apos;FieldStyleView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.FieldStyleView.DisplayName" xml:space="preserve">
+    <value>Field Style View</value>
+    <comment>DisplayName for DomainClass &apos;FieldStyleView&apos;</comment>
+  </data>
+  <data name="FieldStyleViewLabelDecoratorDefaultText" xml:space="preserve">
+    <value>FIELD STYLE CONFIG</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakEntityView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.WeakEntityView</value>
+    <comment>Description for DomainClass &apos;WeakEntityView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakEntityView.DisplayName" xml:space="preserve">
+    <value>Weak Entity View</value>
+    <comment>DisplayName for DomainClass &apos;WeakEntityView&apos;</comment>
+  </data>
+  <data name="WeakEntityViewnameDecDefaultText" xml:space="preserve">
+    <value>Entity</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.StrongEntityView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.StrongEntityView</value>
+    <comment>Description for DomainClass &apos;StrongEntityView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.StrongEntityView.DisplayName" xml:space="preserve">
+    <value>Strong Entity View</value>
+    <comment>DisplayName for DomainClass &apos;StrongEntityView&apos;</comment>
+  </data>
+  <data name="StrongEntityViewnameDecDefaultText" xml:space="preserve">
+    <value>Entity</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DomainConstrainView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.DomainConstrainView</value>
+    <comment>Description for DomainClass &apos;DomainConstrainView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.DomainConstrainView.DisplayName" xml:space="preserve">
+    <value>Domain Constrain View</value>
+    <comment>DisplayName for DomainClass &apos;DomainConstrainView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakRelationView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.WeakRelationView</value>
+    <comment>Description for DomainClass &apos;WeakRelationView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.WeakRelationView.DisplayName" xml:space="preserve">
+    <value>Weak Relation View</value>
+    <comment>DisplayName for DomainClass &apos;WeakRelationView&apos;</comment>
+  </data>
+  <data name="WeakRelationViewnameDecDefaultText" xml:space="preserve">
+    <value>nameDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_EnView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_EnView</value>
+    <comment>Description for DomainClass &apos;LinkAt_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_EnView.DisplayName" xml:space="preserve">
+    <value>Link At_ En View</value>
+    <comment>DisplayName for DomainClass &apos;LinkAt_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkLeft_Re_EnView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LinkLeft_Re_EnView</value>
+    <comment>Description for DomainClass &apos;LinkLeft_Re_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkLeft_Re_EnView.DisplayName" xml:space="preserve">
+    <value>Link Left_ Re_ En View</value>
+    <comment>DisplayName for DomainClass &apos;LinkLeft_Re_EnView&apos;</comment>
+  </data>
+  <data name="LinkLeft_Re_EnViewcardinalityDecDefaultText" xml:space="preserve">
+    <value>cardinalityDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="LinkLeft_Re_EnViewroleDecDefaultText" xml:space="preserve">
+    <value>roleDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkKey_EnView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LinkKey_EnView</value>
+    <comment>Description for DomainClass &apos;LinkKey_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkKey_EnView.DisplayName" xml:space="preserve">
+    <value>Link Key_ En View</value>
+    <comment>DisplayName for DomainClass &apos;LinkKey_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_ReView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_ReView</value>
+    <comment>Description for DomainClass &apos;LinkAt_ReView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkAt_ReView.DisplayName" xml:space="preserve">
+    <value>Link At_ Re View</value>
+    <comment>DisplayName for DomainClass &apos;LinkAt_ReView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkRight_Re_EnView.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.LinkRight_Re_EnView</value>
+    <comment>Description for DomainClass &apos;LinkRight_Re_EnView&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.LinkRight_Re_EnView.DisplayName" xml:space="preserve">
+    <value>Link Right_ Re_ En View</value>
+    <comment>DisplayName for DomainClass &apos;LinkRight_Re_EnView&apos;</comment>
+  </data>
+  <data name="LinkRight_Re_EnViewcardinalityDecDefaultText" xml:space="preserve">
+    <value>cardinalityDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="LinkRight_Re_EnViewroleDecDefaultText" xml:space="preserve">
+    <value>roleDec</value>
+    <comment>Text decorator default text</comment>
+  </data>
+  <data name="FormatList" xml:space="preserve">
+    <value>EARSRCNRRDERAWebBD (*.EARSRCNRR_DSLDERAWebBD)|*.EARSRCNRR_DSLDERAWebBD</value>
+    <comment>A list of file format specifiers for the Save dialog box</comment>
+  </data>
+  <data name="ModelExplorerTitle" xml:space="preserve">
+    <value>EARSRCNRRDERAWebBD Explorer</value>
+    <comment>Model Explorer Toolwindow title</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBDDiagram.Description" xml:space="preserve">
+    <value>Description for UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBDDiagram</value>
+    <comment>Description for DomainClass &apos;EARSRCNRRDERAWebBDDiagram&apos;</comment>
+  </data>
+  <data name="UPM_IPS.EARSRCNRRDERAWebBD.EARSRCNRRDERAWebBDDiagram.DisplayName" xml:space="preserve">
+    <value>Minimal Language Diagram</value>
+    <comment>DisplayName for DomainClass &apos;EARSRCNRRDERAWebBDDiagram&apos;</comment>
+  </data>
+  <data name="AttributesToolboxTab" xml:space="preserve">
+    <value>Attributes</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="KeyAttrToolboxItem" xml:space="preserve">
+    <value>KeyAttr</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="KeyAttrToolboxTooltip" xml:space="preserve">
+    <value>Key Attr</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="EntityAttToolboxItem" xml:space="preserve">
+    <value>EntityAtt</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="EntityAttToolboxTooltip" xml:space="preserve">
+    <value>Entity Att</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="RealtionAttrToolboxItem" xml:space="preserve">
+    <value>RealtionAttr</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="RealtionAttrToolboxTooltip" xml:space="preserve">
+    <value>Realtion Attr</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="LinksToolboxTab" xml:space="preserve">
+    <value>Links</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="Link_LeftRelation_EntityToolToolboxItem" xml:space="preserve">
+    <value>Link_LeftRelation_EntityTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="Link_LeftRelation_EntityToolToolboxTooltip" xml:space="preserve">
+    <value>Link_ Left Relation_ Entity Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="Link_RightRelation_EntityToolToolboxItem" xml:space="preserve">
+    <value>Link_RightRelation_EntityTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="Link_RightRelation_EntityToolToolboxTooltip" xml:space="preserve">
+    <value>Link_ Right Relation_ Entity Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="EntitiesToolboxTab" xml:space="preserve">
+    <value>Entities</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="WeakToolboxItem" xml:space="preserve">
+    <value>Weak</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="WeakToolboxTooltip" xml:space="preserve">
+    <value>Weak</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="StrongEntityToolboxItem" xml:space="preserve">
+    <value>StrongEntity</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="StrongEntityToolboxTooltip" xml:space="preserve">
+    <value>Strong Entity</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="RelationToolboxTab" xml:space="preserve">
+    <value>Relation</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="RelationToolboxItem" xml:space="preserve">
+    <value>Relation</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="RelationToolboxTooltip" xml:space="preserve">
+    <value>Relation</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="WeakRelationToolboxItem" xml:space="preserve">
+    <value>WeakRelation</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="WeakRelationToolboxTooltip" xml:space="preserve">
+    <value>Weak Relation</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="Graphic StylesToolboxTab" xml:space="preserve">
+    <value>Graphic Styles</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="PortalStyleToolToolboxItem" xml:space="preserve">
+    <value>PortalStyleTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="PortalStyleToolToolboxTooltip" xml:space="preserve">
+    <value>Portal Style Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="PageStyleToolToolboxItem" xml:space="preserve">
+    <value>PageStyleTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="PageStyleToolToolboxTooltip" xml:space="preserve">
+    <value>Page Style Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="FieldStyleToolToolboxItem" xml:space="preserve">
+    <value>FieldStyleTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="FieldStyleToolToolboxTooltip" xml:space="preserve">
+    <value>Field Style Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="Domain ConstraintsToolboxTab" xml:space="preserve">
+    <value>Domain Constraints</value>
+    <comment>Toolbox item tab name</comment>
+  </data>
+  <data name="RangeConstraintToolToolboxItem" xml:space="preserve">
+    <value>RangeConstraintTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="RangeConstraintToolToolboxTooltip" xml:space="preserve">
+    <value>Range Constraint Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="EnumConstraintToolToolboxItem" xml:space="preserve">
+    <value>EnumConstraintTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="EnumConstraintToolToolboxTooltip" xml:space="preserve">
+    <value>Enum Constraint Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="DateConstraintToolToolboxItem" xml:space="preserve">
+    <value>DateConstraintTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="DateConstraintToolToolboxTooltip" xml:space="preserve">
+    <value>Date Constraint Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="LenghtConstraintToolToolboxItem" xml:space="preserve">
+    <value>LenghtConstraintTool</value>
+    <comment>Toolbox item name</comment>
+  </data>
+  <data name="LenghtConstraintToolToolboxTooltip" xml:space="preserve">
+    <value>Lenght Constraint Tool</value>
+    <comment>Toolbox tooltip text</comment>
+  </data>
+  <data name="UnresolvedToolboxItem" xml:space="preserve">
+    <value>ToolboxItem {0} was not found</value>
+    <comment>Invalid toolId</comment>
+  </data>
+  <data name="UnsupportedToolboxFormat" xml:space="preserve">
+    <value>Unsupported toolbox format: {0}</value>
+    <comment>Unsupported format Id</comment>
+  </data>
+  <data name="UnrecognizedElementType" xml:space="preserve">
+    <value>ElementType {0} is not recognized as a type of domain class which belongs to this domain model.</value>
+    <comment>Incorrect ElementType passed in to Model.CreateElement method</comment>
+  </data>
+  <data name="UnrecognizedElementLinkType" xml:space="preserve">
+    <value>ElementLinkType {0} is not recognized as a type of domain relationship which belongs to this domain model.</value>
+    <comment>Incorrect ElementLinkType passed in to Model.CreateElementLink method</comment>
+  </data>
+  <data name="AmbiguousSchema" xml:space="preserve">
+    <value>More than one schema found for target namespace &apos;{0}&apos;, use the first one at &apos;{1}&apos;.</value>
+    <comment>Serialization Warning: AmbiguousSchema</comment>
+  </data>
+  <data name="ExpectingFullFormRelationship" xml:space="preserve">
+    <value>Element &apos;{0}&apos; is treated as the target role-player of a relationship &apos;{1}&apos; instance, which should be serialized in full-form.</value>
+    <comment>Serialization Warning: ExpectingFullFormRelationship</comment>
+  </data>
+  <data name="ExpectingShortFormRelationship" xml:space="preserve">
+    <value>Instances of relationship &apos;{0}&apos; should be serialized in short-form.</value>
+    <comment>Serialization Warning: ExpectingShortFormRelationship</comment>
+  </data>
+  <data name="IgnoredPropertyValue" xml:space="preserve">
+    <value>Invalid property value &apos;{0}&apos; for property &apos;{1}&apos; with type &apos;{2}&apos;, ignored.</value>
+    <comment>Serialization Warning: IgnoredPropertyValue</comment>
+  </data>
+  <data name="MissingId" xml:space="preserve">
+    <value>Missing &apos;Id&apos; attribute, a new Guid &apos;{0}&apos; is auto-generated.</value>
+    <comment>Serialization Warning: MissingId</comment>
+  </data>
+  <data name="MonikerResolvedToDuplicateLink" xml:space="preserve">
+    <value>Resolving moniker &apos;{0}&apos; causes a duplicate link to be created, so the link and the moniker are ignored.</value>
+    <comment>Serialization Warning: MonikerResolvedToDuplicateLink</comment>
+  </data>
+  <data name="NoSchema" xml:space="preserve">
+    <value>Cannot find a schema that defines target namespace &apos;{0}&apos;, schema validation skipped.</value>
+    <comment>Serialization Warning: NoSchema</comment>
+  </data>
+  <data name="UnexpectedXmlElement" xml:space="preserve">
+    <value>Unexpected XML element &apos;{0}&apos;, ignored.</value>
+    <comment>Serialization Warning: UnexpectedXmlElement</comment>
+  </data>
+  <data name="AmbiguousMoniker" xml:space="preserve">
+    <value>Ambiguous moniker &apos;{0}&apos; encountered. It is used for both &apos;{1}&apos; and &apos;{2}&apos;.</value>
+    <comment>Serialization Error: AmbiguousMoniker</comment>
+  </data>
+  <data name="CannotMonikerizeElement" xml:space="preserve">
+    <value>Instances of DomainClass &apos;{0}&apos; cannot be serialized as a moniker.
+A DomainClass can be serialized as a moniker only if 
+1) it has a defined/inherited DomainProperty marked as IsMonikerKey=true, or 
+2) it is marked/inherited with SerializeId=true.</value>
+    <comment>Serialization Error: CannotMonikerizeElement</comment>
+  </data>
+  <data name="CannotOpenDocument" xml:space="preserve">
+    <value>Error encountered, check Error List window for details.</value>
+    <comment>Serialization Error: CannotOpenDocument</comment>
+  </data>
+  <data name="CannotSaveDocument" xml:space="preserve">
+    <value>Error encountered, check Error List window for details.</value>
+    <comment>Serialization Error: CannotSaveDocument</comment>
+  </data>
+  <data name="DanglingRelationship" xml:space="preserve">
+    <value>Relationship &apos;{0}&apos; instance is missing target role-player.</value>
+    <comment>Serialization Error: DanglingRelationship</comment>
+  </data>
+  <data name="InvalidPropertyValue" xml:space="preserve">
+    <value>Invalid property value &apos;{0}&apos; for property &apos;{1}&apos; with type &apos;{2}&apos;.</value>
+    <comment>Serialization Error: InvalidPropertyValue</comment>
+  </data>
+  <data name="MissingMoniker" xml:space="preserve">
+    <value>Missing moniker. A moniker is expected in attribute &apos;{0}&apos;.</value>
+    <comment>Serialization Error: MissingMoniker</comment>
+  </data>
+  <data name="MissingTransaction" xml:space="preserve">
+    <value>This must be called within the context of an active transaction.</value>
+    <comment>Serialization Error: MissingTransaction</comment>
+  </data>
+  <data name="UnresolvedMoniker" xml:space="preserve">
+    <value>Cannot resolve moniker &apos;{0}&apos;.</value>
+    <comment>Serialization Error: UnresolvedMoniker</comment>
+  </data>
+  <data name="VersionMismatch" xml:space="preserve">
+    <value>Unsupported version &apos;{0}&apos;, can only support &apos;{1}&apos;.</value>
+    <comment>Serialization Error: VersionMismatch</comment>
+  </data>
+  <data name="CannotCloseExistingDiagramDocument" xml:space="preserve">
+    <value>Diagram file &apos;{0}&apos; cannot be closed.</value>
+    <comment>User cancel closing diagram file. Hence, the DSL model file cannot be opened</comment>
+  </data>
+  <data name="BindingErrorOccurred" xml:space="preserve">
+    <value>Extensions for this designer may not be found as a MEF binding error has occurred. The error that occurred was:
+{0}</value>
+    <comment>MEF binding error occurred - exception message being logged in the error window so the user is aware.</comment>
+  </data>
+  <data name="InvalidSaveRootElementType" xml:space="preserve">
+    <value>&apos;{0}&apos; is not a valid root element type.</value>
+    <comment>Exception message used if an invalid root element type is passed to IDomainModelSerializer.SaveModel / SaveModelAndDiagram</comment>
+  </data>
+  <data name="InvalidSaveDiagramType" xml:space="preserve">
+    <value>&apos;{0}&apos; is not a valid diagram type.</value>
+    <comment>Exception message used if an invalid diagram type is passed to IDomainModelSerializer.SaveModelAndDiagram</comment>
+  </data>
+  <data name="MinimumMultiplicityMissingLink" xml:space="preserve">
+    <value>{0} {1} has no {2}.</value>
+    <comment>Multiplicity underflow validation.</comment>
+  </data>
+  <data name="SaveOperationCancelled" xml:space="preserve">
+    <value>Save operation cancelled.</value>
+    <comment>Message when save is cancelled on validation errors</comment>
+  </data>
+  <data name="SaveValidationFailed" xml:space="preserve">
+    <value>There were validation errors, continue save?</value>
+    <comment>Message when validation errors are found on save</comment>
+  </data>
+  <data name="UnloadableSaveValidationFailed" xml:space="preserve">
+    <value>There were validation errors. Continuing to save may cause the file to become unloadable, do you want to continue?</value>
+    <comment>Message when validation errors are found on save that will cause file to become unloadable</comment>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="KeyAttrToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\key.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="EntityAttToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\atributo.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="RealtionAttrToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\atributorelacion.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="Link_LeftRelation_EntityToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\izquierda.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="Link_RightRelation_EntityToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\derecha.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="WeakToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\weak.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="StrongEntityToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\strong.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="RelationToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\relation.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="WeakRelationToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\relation.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="PortalStyleToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\portal.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="PageStyleToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\page.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="FieldStyleToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\field.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="RangeConstraintToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\restriccion.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="EnumConstraintToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\restriccion.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="DateConstraintToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\restriccion.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+  <data name="LenghtConstraintToolToolboxBitmap" type="System.Resources.ResXFileRef, System.Windows.Forms" xml:space="preserve">
+    <value>..\Resources\restriccion.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <comment>Toolbox item image</comment>
+  </data>
+</root>
+
+

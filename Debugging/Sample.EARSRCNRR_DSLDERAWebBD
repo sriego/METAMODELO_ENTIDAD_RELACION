@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<canvasDERAWebBD xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="247048e1-4bf3-4c17-8e40-2c78d3e3ff88" solutionDERAWebBD="Biblioteca" xmlns="http://schemas.microsoft.com/dsltools/EARSRCNRRDERAWebBD">
+  <entities>
+    <canvasDERAWebBDHasEntities Id="a1ce7517-4e43-4146-b50f-c3c2ff5fd681">
+      <strongEntity Id="061f6a42-b355-4835-9bfe-dadf564c4afc" name="LIBRO">
+        <pageStyle>
+          <entityHasPageStyle Id="245f1a33-d676-49e0-8061-dcf88921c33c">
+            <pageStyle Id="7479edf8-226f-4c83-a645-49426b68ac13" titleColor="#000080" titleSize="30" titleFont="Arial" titleAlignment="Center" />
+          </entityHasPageStyle>
+        </pageStyle>
+        <attributeEntity>
+          <entityHasAttributeEntity Id="744c0758-c861-481d-bc8f-9bcbb99a0880">
+            <attributeEntity Id="194e343f-2e5c-428a-8cb9-6cb3be4f3dbf" name="TITULO" dataType="String" isNullable="false" allowDuplicates="true" />
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="6afc5d8d-b767-4190-8852-794650a4ba26">
+            <attributeEntity Id="9232cf5c-6627-4d2a-9777-6cad20034034" name="GENERO" dataType="String" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="52d0cbc1-5b27-4ca6-ba45-e9c186665df6">
+                  <enumConstraint Id="e58ff1b3-3777-4c2e-a0ff-11d3cd72ad64" valuesList="Narrativa, Poesia, Teatro, Ciencia Ficcion, Fantasia, Terror, Novela Negra, Romantica, Historica, Biografia, Ensayo, Autoayuda, Infantil, Juvenil, Comic, Manga, Viajes, Cocina, Hombres Lobo" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+              <fieldStyle>
+                <attributeHasFieldStyle Id="096a890d-db00-4419-9d22-f0b1207dbc1f">
+                  <fieldStyle Id="429ef12b-24df-415b-a727-2735bc15a6f0" labelColor="#6abce2" labelSize="15" labelFont="Arial" labelAlignment="Left" inputFormat="DropdownList" />
+                </attributeHasFieldStyle>
+              </fieldStyle>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="54cb67c1-9792-4d99-b8ad-107c55aaaafc">
+            <attributeEntity Id="7614c33c-e834-4cc2-9422-8457e0e18405" name="FECHA_PUBLICACION" dataType="Date" isNullable="true" allowDuplicates="true" />
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="ecaba674-2b2b-41c9-8d16-a7397a906ef8">
+            <attributeEntity Id="824c5b3a-ed3a-43e0-a912-c581f52d7118" name="PAGINAS" dataType="Double" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="bb3d5d9a-66ce-4af0-99a8-e58919d10612">
+                  <rangeConstraint Id="4133e349-79e1-4c81-89ff-2c7515c15374" minValue="50" maxValue="10000" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+        </attributeEntity>
+        <attributeKey>
+          <entityHasAttributeKey Id="6f74f7d2-8b5d-42b2-9193-51d07138445c">
+            <attributeKey Id="d6b73f9d-3a52-4481-a34d-50e2ca0e2867" name="ISBN" dataType="String" isNullable="true" allowDuplicates="false" />
+          </entityHasAttributeKey>
+        </attributeKey>
+      </strongEntity>
+    </canvasDERAWebBDHasEntities>
+    <canvasDERAWebBDHasEntities Id="e2ec42ba-fdd0-46d6-b2a2-c1d65baa8dcd">
+      <strongEntity Id="0c5322a2-6016-4b7c-91d6-fd419665c4ee" name="SOCIA">
+        <attributeEntity>
+          <entityHasAttributeEntity Id="e9624f26-5cf4-43dd-a6c3-1b2d3621298c">
+            <attributeEntity Id="cdbed23a-35f0-42b7-9e81-c769425ba53d" name="NOMBRE" dataType="String" isNullable="false" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="6fd6afe9-41b3-4952-a756-77edb7cc3048">
+                  <lenghtConstraint Id="f06d2236-32b5-4032-b0bd-ae2dab92fd08" lenght="50" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="23604e5c-e33f-4195-a7ec-b2c8d307ffe3">
+            <attributeEntity Id="df105be1-c5d7-4d6d-bd17-da5c112f12ef" name="APELLIDOS" dataType="String" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="6d5bf561-5ae3-403d-b5e8-51a4b94691ee">
+                  <lenghtConstraint Id="35d2e558-590c-4673-97f6-6854843f9d96" lenght="50" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="6142e03f-5e7a-481f-9c48-f4265ffe8a83">
+            <attributeEntity Id="76d46be8-19a5-4747-a5d7-71cda3462be4" name="FECHA_NACIMIENTO" dataType="Date" isNullable="false" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="fb1d2640-c04a-4cf7-ba2b-e0a4a09197ce">
+                  <dateConstraint Id="84334cfc-5d9a-4545-be79-97af792f5c77" minDate="1900-01-01" maxDate="2008-01-01" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="c248458b-feba-47ab-b793-19a050d90219">
+            <attributeEntity Id="04edef88-528a-48dd-9645-f486ed01a931" name="TELEFONO" dataType="Integer" isNullable="true" allowDuplicates="true" />
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="d100dc9d-00b5-4d8f-a31b-449e8d404758">
+            <attributeEntity Id="fc8412a9-1f2f-4033-9fc9-926242e61e8c" name="EMAIL" dataType="String" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="e5436df7-36d6-4c17-b7f6-b6fb9fc7be4a">
+                  <lenghtConstraint Id="9fdb3c60-a641-499e-9b2c-12b7c4f6645f" lenght="50" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+        </attributeEntity>
+        <attributeKey>
+          <entityHasAttributeKey Id="b80acb49-8a9a-4003-b14d-a0a3d434b70a">
+            <attributeKey Id="6976e423-3a71-4461-900b-f3f53a6cadec" name="DOCUMENTO_IDENTIDAD" dataType="String" isNullable="true" allowDuplicates="true" />
+          </entityHasAttributeKey>
+        </attributeKey>
+      </strongEntity>
+    </canvasDERAWebBDHasEntities>
+    <canvasDERAWebBDHasEntities Id="7fd1847b-4d7b-451a-8858-5caf06a387f5">
+      <weakEntity Id="937fe49d-34af-4304-a0b5-f6d6741b60fa" name="EJEMPLAR">
+        <attributeEntity>
+          <entityHasAttributeEntity Id="4079ea79-7ffc-4fad-a46e-7fcc89546927">
+            <attributeEntity Id="96ac798b-8409-4c56-991d-d0485acbf066" name="ESTADO" dataType="String" isNullable="false" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="63a69e8c-7076-4dcd-a276-488e0b30bbf7">
+                  <enumConstraint Id="8ca35d12-99e1-4964-ad96-8463ea664665" valuesList="Nuevo, Bueno, Deteriorado, Roto" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+              <fieldStyle>
+                <attributeHasFieldStyle Id="b55d0517-ce52-42d2-b06c-8f8cc2f3f119">
+                  <fieldStyle Id="90b3fdb3-cd3b-4d7a-bbe2-e266339bdeef" labelColor="#6abce2" labelSize="14" labelFont="Comic sans" labelAlignment="Left" inputFormat="RadioButton" />
+                </attributeHasFieldStyle>
+              </fieldStyle>
+            </attributeEntity>
+          </entityHasAttributeEntity>
+        </attributeEntity>
+        <attributeKey>
+          <entityHasAttributeKey Id="ccb44c32-36bd-47a7-abe7-a7b595840abe">
+            <attributeKey Id="9b589161-763c-48df-b342-91819894c61a" name="CODIGO_BIBLIOTECA" dataType="String" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="cc1fe555-6335-4b84-b825-27ea6998f793">
+                  <lenghtConstraint Id="aeef3983-8397-4b84-8747-8f8df1cf9739" lenght="25" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeKey>
+          </entityHasAttributeKey>
+        </attributeKey>
+      </weakEntity>
+    </canvasDERAWebBDHasEntities>
+    <canvasDERAWebBDHasEntities Id="1a89003e-602d-46f7-93bb-ea0e8f85959e">
+      <strongEntity Id="70210f8a-1e9e-4a9d-ae1f-0bb65891de3e" name="AUTOR">
+        <attributeEntity>
+          <entityHasAttributeEntity Id="f10dfd37-a973-49e0-bb4d-873d92d913f2">
+            <attributeEntity Id="e10c2a61-a979-4964-9b15-a73838f9a16c" name="NOMBRE" dataType="String" isNullable="false" allowDuplicates="true" />
+          </entityHasAttributeEntity>
+          <entityHasAttributeEntity Id="7eb2797d-7497-458f-ac69-f5f8f6ba160f">
+            <attributeEntity Id="765708a7-966d-48a2-bcee-a4d5ec4e9dd2" name="NACIONALIDAD" dataType="String" isNullable="true" allowDuplicates="true" />
+          </entityHasAttributeEntity>
+        </attributeEntity>
+        <attributeKey>
+          <entityHasAttributeKey Id="8184d721-9228-45f2-b123-70fe8df771ef">
+            <attributeKey Id="e9cb78a5-87e3-465f-951b-f521619eeb3b" name="ID_AUTOR" dataType="String" isNullable="false" allowDuplicates="false" />
+          </entityHasAttributeKey>
+        </attributeKey>
+      </strongEntity>
+    </canvasDERAWebBDHasEntities>
+  </entities>
+  <relations>
+    <canvasDERAWebBDHasRelations Id="f0d9ef7c-6df9-4823-8fc4-2783142376a6">
+      <relation Id="3a82a826-45b1-4586-b817-3f65534980c7" name="ES SECUELA DE">
+        <left_Entities>
+          <left_Re_En Id="ebd85b1f-c7bf-4bdf-be18-9f170cea42d5" left_Cardinality="ZeroToMany" left_Role="SECUELA">
+            <strongEntityMoniker Id="061f6a42-b355-4835-9bfe-dadf564c4afc" />
+          </left_Re_En>
+        </left_Entities>
+        <right_Entities>
+          <right_Re_En Id="e7c16975-1a36-4d3e-b6af-a4f7add6e608" right_Cardinality="ZeroToOne" right_Role="PRECUELA">
+            <strongEntityMoniker Id="061f6a42-b355-4835-9bfe-dadf564c4afc" />
+          </right_Re_En>
+        </right_Entities>
+        <attributeRelation>
+          <relationHasAttributeRelation Id="215e1771-29c0-4e94-9d02-6e70ac4b938e">
+            <attributeRelation Id="68670a88-5bbb-4a2d-99c0-4c6bd69a474f" name="TIPO" dataType="String" isNullable="true" allowDuplicates="true">
+              <domainConstraint>
+                <attributeHasDomainConstraint Id="d8b11faa-7c30-4de5-9591-ea08930a5ee7">
+                  <enumConstraint Id="710d4438-abc7-41b7-bfd9-28f08bee7852" valuesList="Secuela directa, secuela tardía, intercuela, spin-off, historia paralela, historia alternativa, reinterpretación, trilogía/saga, continuación independiente, secuela cronológica, secuela no cronológica, mismo universo, crossover, antología relacionada, reescritura, secuela canónica, secuela no canónica" />
+                </attributeHasDomainConstraint>
+              </domainConstraint>
+            </attributeRelation>
+          </relationHasAttributeRelation>
+        </attributeRelation>
+      </relation>
+    </canvasDERAWebBDHasRelations>
+    <canvasDERAWebBDHasRelations Id="60d37b41-7f71-4a1d-ae5c-1cd92f212cad">
+      <relation Id="dc885a5e-e785-4df7-b7df-4dcd8473872b" name="ALQUILA">
+        <left_Entities>
+          <left_Re_En Id="5bb88e7f-65d1-4f4a-8373-7029eda029e2" left_Cardinality="ZeroToMany">
+            <strongEntityMoniker Id="0c5322a2-6016-4b7c-91d6-fd419665c4ee" />
+          </left_Re_En>
+        </left_Entities>
+        <right_Entities>
+          <right_Re_En Id="d3e73418-87d2-4897-b610-458784d3954f" right_Cardinality="ZeroToMany">
+            <weakEntityMoniker Id="937fe49d-34af-4304-a0b5-f6d6741b60fa" />
+          </right_Re_En>
+        </right_Entities>
+        <attributeRelation>
+          <relationHasAttributeRelation Id="29d865cf-5449-45af-8919-e1f6a6f0f71d">
+            <attributeRelation Id="6a884e73-d2df-465f-b60c-974483f155a6" name="FECHA_INICIO" dataType="Date" isNullable="false" allowDuplicates="true" />
+          </relationHasAttributeRelation>
+          <relationHasAttributeRelation Id="f53790ae-e8e9-401f-917d-ba32455bc801">
+            <attributeRelation Id="832fc51f-d4ee-43a6-809f-c82f6011a1e8" name="FECHA_FIN" dataType="Date" isNullable="false" allowDuplicates="false" />
+          </relationHasAttributeRelation>
+        </attributeRelation>
+      </relation>
+    </canvasDERAWebBDHasRelations>
+    <canvasDERAWebBDHasRelations Id="0728a5a2-b75f-4bcb-b455-4979595cac3a">
+      <weakRelation Id="eb6059c6-75d4-4cda-a036-fae9e9e26a88" name="TIENE">
+        <left_Entities>
+          <left_Re_En Id="ca07778b-c1b4-483c-b045-afdf302c3674" left_Cardinality="OneToMany">
+            <weakEntityMoniker Id="937fe49d-34af-4304-a0b5-f6d6741b60fa" />
+          </left_Re_En>
+        </left_Entities>
+        <right_Entities>
+          <right_Re_En Id="79cda28c-a326-430c-a302-431ef3f70ee0" right_Cardinality="OneToOne">
+            <strongEntityMoniker Id="061f6a42-b355-4835-9bfe-dadf564c4afc" />
+          </right_Re_En>
+        </right_Entities>
+      </weakRelation>
+    </canvasDERAWebBDHasRelations>
+    <canvasDERAWebBDHasRelations Id="9b0153e4-a347-4b16-8e8c-6ff9afcb4336">
+      <relation Id="a4970d23-9326-42a7-b78c-d64348e363f8" name="ESCRIBE">
+        <left_Entities>
+          <left_Re_En Id="dd6e4afc-0922-4c3c-a20e-4b2d6608cfc4" left_Cardinality="ZeroToMany">
+            <strongEntityMoniker Id="70210f8a-1e9e-4a9d-ae1f-0bb65891de3e" />
+          </left_Re_En>
+        </left_Entities>
+        <right_Entities>
+          <right_Re_En Id="5fffef1e-166c-4578-944a-f523b714c5b3" right_Cardinality="ZeroToMany">
+            <strongEntityMoniker Id="061f6a42-b355-4835-9bfe-dadf564c4afc" />
+          </right_Re_En>
+        </right_Entities>
+      </relation>
+    </canvasDERAWebBDHasRelations>
+  </relations>
+  <portalStyle>
+    <canvasDERAWebBDHasPortalStyle Id="c3821bac-62ab-432b-937b-d18ec8cb60a2">
+      <portalStyle Id="2a82799d-1496-4842-a537-33a1fdce8078" backgroundColor="#F0F8FF" titleText="Gestión de Biblioteca Municipal" titleColor="#93c572" titleSize="24" titleFont="Verdana" titleAlignment="Left" />
+    </canvasDERAWebBDHasPortalStyle>
+  </portalStyle>
+</canvasDERAWebBD>

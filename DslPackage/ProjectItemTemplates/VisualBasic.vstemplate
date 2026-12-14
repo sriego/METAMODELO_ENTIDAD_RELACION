@@ -1,0 +1,17 @@
+﻿<!--DSL Tools Language Template-->
+<VSTemplate Version="3.0.0" Type="Item" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<TemplateData>
+		<TemplateID>{b1a714c9-cead-48d4-a26d-c5bf8d0e498f}</TemplateID>
+		<Name Package="{9d69ec09-1166-47bc-a8bc-088c4fda621e}" ID="103"/>
+		<Description Package="{9d69ec09-1166-47bc-a8bc-088c4fda621e}" ID="102"/>
+		<Icon Package="{9d69ec09-1166-47bc-a8bc-088c4fda621e}" ID="201" />
+		<ProjectType>VisualBasic</ProjectType>
+		<SortOrder>360</SortOrder>
+		<DefaultName>EARSRCNRRDERAWebBD.EARSRCNRR_DSLDERAWebBD</DefaultName>
+	</TemplateData>
+	<TemplateContent>
+		<ProjectItem TargetFileName="$fileinputname$.EARSRCNRR_DSLDERAWebBD">EARSRCNRR_DSLDERAWebBD.EARSRCNRR_DSLDERAWebBD</ProjectItem>
+		<ProjectItem TargetFileName="$fileinputname$.EARSRCNRR_DSLDERAWebBD.diagram">EARSRCNRR_DSLDERAWebBD.diagram</ProjectItem>
+	</TemplateContent>
+</VSTemplate>
+

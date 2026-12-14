@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 12
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Debugging", "Debugging.csproj", "{d911aaae-27c3-4cd1-8d1a-904ad43d771c}"
+EndProject
+Global
+	GlobalSection(TextTemplating) = postSolution
+		TextTemplating = 1
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{d911aaae-27c3-4cd1-8d1a-904ad43d771c}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{d911aaae-27c3-4cd1-8d1a-904ad43d771c}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{d911aaae-27c3-4cd1-8d1a-904ad43d771c}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{d911aaae-27c3-4cd1-8d1a-904ad43d771c}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,2092 @@
+﻿<#@ template language="C#" hostspecific="true" inherits="Microsoft.VisualStudio.TextTemplating.VSHost.ModelingTextTransformation" #>
+<#@ output extension=".php" #>
+<#@ EARSRCNRRDERAWebBD processor="EARSRCNRRDERAWebBDDirectiveProcessor" requires="fileName='Sample.EARSRCNRR_DSLDERAWebBD'" #>
+<#@ include file="EF.utility.CS.ttinclude" #>
+
+<#
+//———————————————————————————————————————
+// MAIN [CREATE FILES]
+//———————————————————————————————————————
+
+	var fileManager = EntityFrameworkTemplateFileManager.Create(this);
+	foreach (Entity entity in this.CanvasDERAWebBD.Entities)
+	{
+		fileManager.StartNewFile(entity.Name + ".php");
+		GenerateEntityHTML(entity);
+	}
+	foreach (Relation relation in this.CanvasDERAWebBD.Relations)
+	{
+		if(IsManyToMany(relation))
+		{
+			fileManager.StartNewFile(relation.Name + ".php");
+			GenerateRelationHTML(relation);
+		}
+	}
+
+	fileManager.StartNewFile("HOME.php");
+	GenerateHome();
+	fileManager.Process();
+#>
+
+<#+
+//———————————————————————————————————————
+// GENERATE HTML [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY HTML
+    //———————————————————————————————————————
+
+void GenerateEntityHTML(Entity entity)
+{
+	WriteLine("<!DOCTYPE html>");
+	WriteLine("<html>");
+
+	GetHead(entity.Name);
+	GetEntityBody(entity);
+	
+	WriteLine("</html>");
+}
+
+    //———————————————————————————————————————
+    // RELATION HTML
+    //———————————————————————————————————————
+
+void GenerateRelationHTML(Relation relation)
+{
+	WriteLine("<!DOCTYPE html>");
+	WriteLine("<html>");
+
+	GetHead(relation.Name);
+	GetRelationBody(relation);
+	
+	WriteLine("</html>");
+}
+
+    //———————————————————————————————————————
+    // HEAD HTML
+    //———————————————————————————————————————
+
+void GetHead(String name)
+{
+	WriteLine("<head>");
+	WriteLine("\t<title>");
+	WriteLine("\t\t" + name);
+	WriteLine("\t</title>");
+	WriteLine("</head>");
+}
+
+    //———————————————————————————————————————
+    // CREATE HOME
+    //———————————————————————————————————————
+
+void GenerateHome()
+{
+	// Recuperamos estilos del modelo para que el Home coincida con el resto
+	string background;
+	string titleColor;
+	string font;
+	if (this.CanvasDERAWebBD.PortalStyle != null)
+	{
+		background = this.CanvasDERAWebBD.PortalStyle.BackgroundColor != ""? this.CanvasDERAWebBD.PortalStyle.BackgroundColor : "#F0F8FF";
+		titleColor = this.CanvasDERAWebBD.PortalStyle.TitleColor != ""? this.CanvasDERAWebBD.PortalStyle.TitleColor : "#93c572";
+		font       = this.CanvasDERAWebBD.PortalStyle.TitleFont != ""? this.CanvasDERAWebBD.PortalStyle.TitleFont : "Verdana";
+	}
+	else
+	{
+		background = "#F0F8FF";
+		titleColor = "#93c572";
+		font       = "Verdana";
+	}
+
+	WriteLine("<!DOCTYPE html>");
+	WriteLine("<html>");
+	WriteLine("<head>");
+	WriteLine("\t<title>Inicio - Gestión BD</title>");
+	
+	// Estilos CSS para el menú
+	WriteLine("\t<style>");
+	WriteLine("\t\tbody { background-color: " + background + "; font-family: " + font + ", sans-serif; padding: 40px; text-align: center; }");
+	WriteLine("\t\th1 { color: " + titleColor + "; margin-bottom: 40px; }");
+	WriteLine("\t\t.container { max-width: 800px; margin: 0 auto; }");
+	
+	// Estilo de los botones
+	WriteLine("\t\t.btn {");
+	WriteLine("\t\t\tdisplay: block;");
+	WriteLine("\t\t\twidth: 80%;");
+	WriteLine("\t\t\tmax-width: 400px;");
+	WriteLine("\t\t\tmargin: 15px auto;");
+	WriteLine("\t\t\tpadding: 15px;");
+	WriteLine("\t\t\tbackground-color: white;");
+	WriteLine("\t\t\tcolor: " + titleColor + ";");
+	WriteLine("\t\t\ttext-decoration: none;");
+	WriteLine("\t\t\tborder: 2px solid " + titleColor + ";");
+	WriteLine("\t\t\tborder-radius: 8px;");
+	WriteLine("\t\t\tfont-size: 18px;");
+	WriteLine("\t\t\tfont-weight: bold;");
+	WriteLine("\t\t\ttransition: all 0.3s;");
+	WriteLine("\t\t}");
+	
+	WriteLine("\t\t.btn:hover {");
+	WriteLine("\t\t\tbackground-color: " + titleColor + ";");
+	WriteLine("\t\t\tcolor: white;");
+	WriteLine("\t\t\tcursor: pointer;");
+	WriteLine("\t\t}");
+	
+	WriteLine("\t\th2 { color: #555; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }");
+	WriteLine("\t</style>");
+	WriteLine("</head>");
+	
+	WriteLine("<body>");
+	WriteLine("\t<div class='container'>");
+	string title;
+	if (this.CanvasDERAWebBD.PortalStyle != null && this.CanvasDERAWebBD.PortalStyle.TitleText != "")
+		title = this.CanvasDERAWebBD.PortalStyle.TitleText;
+	else 
+		title = this.CanvasDERAWebBD.solutionDERAWebBD != ""? "Gestión de Base de Datos de " + this.CanvasDERAWebBD.solutionDERAWebBD :  "Gestión de Base de Datos";
+	WriteLine("\t\t<h1>" + title + "</h1>");
+
+	// --- SECCIÓN DE ENTIDADES ---
+	WriteLine("\t\t<h2>Gestión de Entidades</h2>");
+	foreach (Entity entity in this.CanvasDERAWebBD.Entities)
+	{
+		// Creamos un botón por cada entidad
+		WriteLine("\t\t<a href='" + entity.Name + ".php' class='btn'>Gestionar " + entity.Name + "</a>");
+	}
+
+	// --- SECCIÓN DE RELACIONES ---
+	// Verificamos si hay alguna relación N:M para mostrar el título
+	bool hasRelations = false;
+	foreach (Relation relation in this.CanvasDERAWebBD.Relations) { if(IsManyToMany(relation)) hasRelations = true; }
+
+	if(hasRelations)
+	{
+		WriteLine("\t\t<h2>Gestión de Relaciones</h2>");
+		foreach (Relation relation in this.CanvasDERAWebBD.Relations)
+		{
+			if(IsManyToMany(relation))
+			{
+				// Creamos un botón por cada relación N:M
+				WriteLine("\t\t<a href='" +relation.Name+ ".php' class='btn'>Gestionar " + relation.Left_Entities.Name+" "+ relation.Name +" "+relation.Right_Entities.Name + "</a>");
+			}
+		}
+	}
+
+	WriteLine("\t</div>"); // Fin container
+	WriteLine("</body>");
+	WriteLine("</html>");
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// GENERATE BODIES [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY BODY
+    //———————————————————————————————————————
+
+void GetEntityBody(Entity entity)
+{
+	WriteLine("<body>");
+	WriteLine(GetEntityStyle(entity)); 
+
+	// --- LÓGICA PHP PARA CONSIDERAR CRUD ---
+	WriteLine("<?php");
+
+	// ESTADO 1: ELIMINAR (Si se recibió delete)
+	WriteLine("if (isset($_GET['delete'])){");
+	WriteLine("    // Lógica de eliminación");
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("    $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("    if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	// Generar condición WHERE basada en claves primarias
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	WriteLine("    $whereConditions = array();");
+	foreach (var pk in primariesKey)
+	{
+		WriteLine("    if (isset($_GET['" + pk.AttributeKey.Name + "'])) {");
+		WriteLine("        $" + pk.AttributeKey.Name + " = mysqli_real_escape_string($link, $_GET['" + pk.AttributeKey.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + pk.AttributeKey.Name + " = '\" . $" + pk.AttributeKey.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+	WriteLine("    $whereClause = implode(' AND ', $whereConditions);");
+	WriteLine("    $query = \"DELETE FROM " + entity.Name + " WHERE \" . $whereClause;");
+	WriteLine("    if(mysqli_query($link, $query)) {");
+	WriteLine("        echo \"<h3>Registro eliminado correctamente</h3>\";");
+	WriteLine("        echo \"<a href='" + entity.Name + ".php' class='btn'>VOLVER AL LISTADO</a>\";");
+	WriteLine("    } else {");
+	WriteLine("        echo \"<h3>Error al eliminar:</h3> \" . mysqli_error($link);");
+	WriteLine("    }");
+	WriteLine("    mysqli_close($link);");
+
+	// ESTADO 2: ACTUALIZAR (Si se pulsó Actualizar)
+	WriteLine("} elseif (isset($_POST['btnActualizar'])){");
+	ProcessEntityUpdateInside(entity);
+
+	// ESTADO 3: INSERTAR (Si se pulsó Enviar)
+	WriteLine("} elseif (isset($_POST['btnEnviar'])){");
+	ProcessEntityDataBaseInside(entity); 
+
+	// ESTADO 4: FORMULARIO DE EDICIÓN
+	WriteLine("} elseif (isset($_GET['view']) && $_GET['view'] == 'edit') {");
+	WriteLine("    ?>");
+
+	WriteLine("    <a href='" + entity.Name + ".php' class='btn'>VOLVER AL LISTADO</a>");
+	WriteLine("    <h1>EDITAR " + entity.Name + "</h1>");
+
+	// Cargar datos existentes para edición
+	WriteLine("    <?php");
+	WriteLine("    $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("    if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("    $whereConditions = array();");
+	foreach (var pk in primariesKey)
+	{
+		WriteLine("    if (isset($_GET['" + pk.AttributeKey.Name + "'])) {");
+		WriteLine("        $" + pk.AttributeKey.Name + " = mysqli_real_escape_string($link, $_GET['" + pk.AttributeKey.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + pk.AttributeKey.Name + " = '\" . $" + pk.AttributeKey.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+	WriteLine("    $whereClause = implode(' AND ', $whereConditions);");
+	WriteLine("    $query = \"SELECT * FROM " + entity.Name + " WHERE \" . $whereClause;");
+	WriteLine("    $result = mysqli_query($link, $query);");
+	WriteLine("    $row = mysqli_fetch_assoc($result);");
+	WriteLine("    mysqli_close($link);");
+	WriteLine("    ?>");
+
+	CreateEditForm(entity, "row");
+
+	// ESTADO 5: FORMULARIO DE INSERCIÓN
+	WriteLine("<?php");
+	WriteLine("} elseif (isset($_GET['view']) && $_GET['view'] == 'form') {");
+	WriteLine("?>");
+
+	WriteLine("<a href='" + entity.Name + ".php' class='btn'>VOLVER AL LISTADO</a>");
+	WriteLine("<h1>AÑADIR " + entity.Name + "</h1>");
+
+	CreateForm(entity);
+
+	// ESTADO 6: LISTADO (Por defecto)
+	WriteLine("<?php");
+	WriteLine("} else {");
+	WriteLine("?>");
+
+	WriteLine("<h1>" + entity.Name + "</h1>");
+	WriteLine("<a href='HOME.php' class='btn'>HOME</a>");
+	WriteLine("<a href='" + entity.Name + ".php?view=form' class='btn'>AÑADIR NUEVO</a>");
+
+	GenerateEntityTable(entity);
+
+	WriteLine("<?php");
+	WriteLine("}");
+	WriteLine("?>");
+
+	WriteLine("</body>");
+}
+
+    //———————————————————————————————————————
+    // RELATION BODY
+    //———————————————————————————————————————
+
+void GetRelationBody(Relation relation)
+{
+	WriteLine("<body>");
+	WriteLine(GetRelationStyle(relation));
+
+	WriteLine("<?php");
+
+	// ESTADO 1: ELIMINAR
+	WriteLine("if (isset($_GET['delete'])){");
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("    $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("    if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("    $whereConditions = array();");
+
+	// Atributos de relación
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("    if (isset($_GET['" + attribute.Name + "'])) {");
+		WriteLine("        $" + attribute.Name + " = mysqli_real_escape_string($link, $_GET['" + attribute.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + attribute.Name + " = '\" . $" + attribute.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+
+	// Claves foráneas
+	Entity[] entities = GetRelationEntities(relation);
+	foreach (var ent in entities)
+	{
+		WriteLine("    if (isset($_GET['" + ent.AttributeKey.Name + "'])) {");
+		WriteLine("        $" + ent.AttributeKey.Name + " = mysqli_real_escape_string($link, $_GET['" + ent.AttributeKey.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + ent.AttributeKey.Name + " = '\" . $" + ent.AttributeKey.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+
+	WriteLine("    $whereClause = implode(' AND ', $whereConditions);");
+	WriteLine("    $query = \"DELETE FROM " + relation.Name + " WHERE \" . $whereClause;");
+	WriteLine("    if(mysqli_query($link, $query)) {");
+	WriteLine("        echo \"<h3>Registro eliminado correctamente</h3>\";");
+	WriteLine("        echo \"<a href='" + relation.Name + ".php' class='btn'>VOLVER AL LISTADO</a>\";");
+	WriteLine("    } else {");
+	WriteLine("        echo \"<h3>Error al eliminar:</h3> \" . mysqli_error($link);");
+	WriteLine("    }");
+	WriteLine("    mysqli_close($link);");
+
+	// ESTADO 2: ACTUALIZAR
+	WriteLine("} elseif (isset($_POST['btnActualizar'])){");
+	ProcessRelationUpdateInside(relation);
+
+	// ESTADO 3: INSERTAR
+	WriteLine("} elseif (isset($_POST['btnEnviar'])){");
+	ProcessRelationDataBaseInside(relation);
+
+	// ESTADO 4: FORMULARIO DE EDICIÓN
+	WriteLine("} elseif (isset($_GET['view']) && $_GET['view'] == 'edit') {");
+	WriteLine("    ?>");
+
+	WriteLine("    <a href='" + relation.Name + ".php' class='btn'>VOLVER AL LISTADO</a>");
+	WriteLine("    <h1>EDITAR " + relation.Name + "</h1>");
+
+	WriteLine("    <?php");
+	WriteLine("    $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("    if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("    $whereConditions = array();");
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("    if (isset($_GET['" + attribute.Name + "'])) {");
+		WriteLine("        $" + attribute.Name + " = mysqli_real_escape_string($link, $_GET['" + attribute.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + attribute.Name + " = '\" . $" + attribute.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+
+	Entity[] editEntities = GetRelationEntities(relation);
+	foreach (var ent in editEntities)
+	{
+		WriteLine("    if (isset($_GET['" + ent.AttributeKey.Name + "'])) {");
+		WriteLine("        $" + ent.AttributeKey.Name + " = mysqli_real_escape_string($link, $_GET['" + ent.AttributeKey.Name + "']);");
+		WriteLine("        $whereConditions[] = \"" + ent.AttributeKey.Name + " = '\" . $" + ent.AttributeKey.Name + " . \"'\" ;");
+		WriteLine("    }");
+	}
+
+	WriteLine("    $whereClause = implode(' AND ', $whereConditions);");
+	WriteLine("    $query = \"SELECT * FROM " + relation.Name + " WHERE \" . $whereClause;");
+	WriteLine("    $result = mysqli_query($link, $query);");
+	WriteLine("    $row = mysqli_fetch_assoc($result);");
+	WriteLine("    mysqli_close($link);");
+	WriteLine("    ?>");
+
+	CreateEditRelationForm(relation, "row");
+
+	// ESTADO 5: FORMULARIO DE INSERCIÓN (AQUÍ ESTÁ EL CAMBIO IMPORTANTE)
+	WriteLine("<?php");
+	WriteLine("} elseif (isset($_GET['view']) && $_GET['view'] == 'form') {");
+	WriteLine("?>");
+
+	WriteLine("<a href='" + relation.Name + ".php' class='btn'>VOLVER AL LISTADO</a>");
+	WriteLine("<h1>AÑADIR " + relation.Name + "</h1>");
+
+	WriteLine("<form method=\"POST\" action=\"\">");
+	
+	// 1. Atributos propios de la relación (inputs normales)
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+		WriteLine(PrintAttribute(attribute, false) + "<br>");
+
+	// 2. Entidades Relacionadas (AHORA SON DESPLEGABLES)
+	Entity[] entitiesForm = GetRelationEntities(relation);
+	for (int i = 0; i < entitiesForm.Length; i++)
+	{
+			// Generamos dropdown buscando en la tabla relacionada
+			GenerateFKDropdown(entitiesForm[i].AttributeKey.Name, entitiesForm[i].Name, entitiesForm[i].Name, entitiesForm[i].AttributeKey.Name, false);
+	}
+	
+	WriteLine("<input type=\"submit\" name=\"btnEnviar\" value=\"DAR DE ALTA\" class=\"btn\">");
+	WriteLine("</form>");
+
+	// ESTADO 6: LISTADO
+	WriteLine("<?php");
+	WriteLine("} else {");
+	WriteLine("?>");
+	WriteLine("<h1>LISTADO DE " + relation.Name + "</h1>");
+	WriteLine("<a href='HOME.php' class='btn'>HOME</a>");
+	WriteLine("<a href='" + relation.Name + ".php?view=form' class='btn'>AÑADIR NUEVO</a>");
+
+	GenerateRelationTable(relation);
+	WriteLine("<?php");
+	WriteLine("}"); 
+	WriteLine("?>");
+
+	WriteLine("</body>");
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// CREATE FORM WEB
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY FORM
+    //———————————————————————————————————————
+
+void CreateForm(Entity entity)
+{
+	WriteLine("<form method=\"POST\" action=\"\">\n");
+	
+	// PRINT ATTRIBUTES (Propios)
+		// PRIMARY KEY
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	for (int i = 0; i < primariesKey.Length; i++)
+		WriteLine(PrintAttribute(primariesKey[i].AttributeKey, true) + "<br>");
+
+		// RESTO DE ATRIBUTOS PROPIOS
+	foreach(AttributeEntity attribute in entity.AttributeEntity)
+		WriteLine(PrintAttribute(attribute, false) + "<br>");
+
+		// --- CLAVES FORÁNEAS (MODIFICADO PARA DROPDOWN) ---
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		bool nullable = IsNullable(entity, relation);
+		string targetTable = foreignEntities[i].Name;
+		string targetPK = foreignEntities[i].AttributeKey.Name;
+
+		if (foreignEntities[i] is WeakEntity weakEnt)
+		{
+			// Lógica para entidades débiles (se mantiene similar pero llamando al dropdown)
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) // Reflexiva débil
+			{
+				string role = GetRole(entity, relation);
+				GenerateFKDropdown(weakEnt.AttributeKey.Name + "_" + role, weakEnt.AttributeKey.Name + "_" + role, weakEnt.Name, weakEnt.AttributeKey.Name, nullable);
+				GenerateFKDropdown(strong.AttributeKey.Name + "_" + role, strong.AttributeKey.Name + "_" + role, strong.Name, strong.AttributeKey.Name, nullable);
+			}
+			else
+			{
+				GenerateFKDropdown(weakEnt.AttributeKey.Name, weakEnt.AttributeKey.Name, weakEnt.Name, weakEnt.AttributeKey.Name, nullable);
+				GenerateFKDropdown(strong.AttributeKey.Name, strong.AttributeKey.Name, strong.Name, strong.AttributeKey.Name, nullable);
+			}
+		}
+		else
+		{
+			if (foreignEntities[i] == entity) // Reflexiva Normal (ej: ISBN_PRECUELA)
+			{
+				string role = GetRole(entity, relation);
+				GenerateFKDropdown(foreignEntities[i].AttributeKey.Name + "_" + role, foreignEntities[i].AttributeKey.Name + "_" + role, targetTable, targetPK, true); // Reflexivas suelen ser nullables
+			}
+			else // Relación Normal (ej: DNI_AUTOR)
+			{
+				GenerateFKDropdown(foreignEntities[i].AttributeKey.Name, foreignEntities[i].AttributeKey.Name, targetTable, targetPK, nullable);
+			}
+		}
+		// Atributos de la relación (ej: fecha prestamo) se quedan igual
+		foreach (AttributeRelation attr in relation.AttributeRelation)
+			WriteLine(PrintAttribute(attr, false) + "<br>");
+	}
+	WriteLine("<input type=\"submit\" name=\"btnEnviar\" value=\"DAR DE ALTA\" class=\"btn\">");
+	WriteLine("</form>\n");
+}
+
+    //———————————————————————————————————————
+    // EDIT FORM TO ENTITY
+    //———————————————————————————————————————
+
+void CreateEditForm(Entity entity, string rowVariable)
+{
+	WriteLine("<form method=\"POST\" action=\"\">");
+
+	// Campos ocultos para claves primarias
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	foreach (var pk in primariesKey)
+	{
+		WriteLine("    <input type=\"hidden\" name=\"pk_" + pk.AttributeKey.Name + "\" value=\"<?php echo $" + rowVariable + "['" + pk.AttributeKey.Name + "']; ?>\">");
+	}
+
+	// Atributos clave (solo lectura)
+	foreach (var pk in primariesKey)
+	{
+		WriteLine("    <label>" + pk.AttributeKey.Name + ":</label>");
+		WriteLine("    <input type=\"text\" value=\"<?php echo $" + rowVariable + "['" + pk.AttributeKey.Name + "']; ?>\" readonly>");
+		WriteLine("    <br>");
+	}
+
+	// Resto de atributos (editables)
+	foreach(AttributeEntity attribute in entity.AttributeEntity)
+	{
+		WriteLine("    <label>" + attribute.Name + ":</label>");
+		if (IsEnum(attribute))
+		{
+			WriteLine("    <?php");
+			WriteLine("    $currentValue = $" + rowVariable + "['" + attribute.Name + "'];");
+			WriteLine("    $enumValues = " + GetEnumValuesForPHP(attribute) + ";");
+			WriteLine("    echo '<select name=\"var" + attribute.Name + "\">';");
+			WriteLine("    foreach($enumValues as $value) {");
+			WriteLine("        $selected = ($value == $currentValue) ? 'selected' : '';");
+			WriteLine(@"        echo ""<option value='$value' $selected>$value</option>"";");
+			WriteLine("    }");
+			WriteLine("    echo '</select>';");
+			WriteLine("    ?>");
+		}
+		else
+		{
+			string htmlType = GetHTMLType(attribute);
+			string constraint = GetConstraintChecks(attribute);
+			WriteLine("    <input type=\"" + htmlType.Replace("type=\"", "").Replace("\"", "") + "\" name=\"var" + attribute.Name + "\" value=\"<?php echo $" + rowVariable + "['" + attribute.Name + "']; ?>\" " + constraint + ">");
+		}
+		WriteLine("    <br>");
+	}
+
+	// --- CLAVES FORÁNEAS (MODIFICADO PARA DROPDOWN EN EDICIÓN) ---
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		bool nullable = IsNullable(entity, relation);
+		string targetTable = foreignEntities[i].Name;
+		string targetPK = foreignEntities[i].AttributeKey.Name;
+
+		if (foreignEntities[i] is WeakEntity weakEnt)
+		{
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity)
+			{
+				string role = GetRole(entity, relation);
+				// AQUÍ ESTABA EL ERROR: Faltaba añadir ", rowVariable" al final
+				GenerateFKDropdown(weakEnt.AttributeKey.Name + "_" + role, weakEnt.AttributeKey.Name + "_" + role, weakEnt.Name, weakEnt.AttributeKey.Name, nullable, rowVariable);
+				GenerateFKDropdown(strong.AttributeKey.Name + "_" + role, strong.AttributeKey.Name + "_" + role, strong.Name, strong.AttributeKey.Name, nullable, rowVariable);
+			}
+			else
+			{
+				GenerateFKDropdown(weakEnt.AttributeKey.Name, weakEnt.AttributeKey.Name, weakEnt.Name, weakEnt.AttributeKey.Name, nullable, rowVariable);
+				GenerateFKDropdown(strong.AttributeKey.Name, strong.AttributeKey.Name, strong.Name, strong.AttributeKey.Name, nullable, rowVariable);
+			}
+		}
+		else
+		{
+			if (foreignEntities[i] == entity) // Reflexiva
+			{
+				string role = GetRole(entity, relation);
+				GenerateFKDropdown(foreignEntities[i].AttributeKey.Name + "_" + role, foreignEntities[i].AttributeKey.Name + "_" + role, targetTable, targetPK, true, rowVariable);
+			}
+			else
+			{
+				GenerateFKDropdown(foreignEntities[i].AttributeKey.Name, foreignEntities[i].AttributeKey.Name, targetTable, targetPK, nullable, rowVariable);
+			}
+		}
+		
+		// Atributos de relación (se mantienen igual, inputs normales)
+		foreach (AttributeRelation attr in relation.AttributeRelation) {
+				string htmlType = GetHTMLType(attr); 
+				WriteLine("    <label>" + attr.Name + ":</label>");
+				WriteLine("    <input type=\"" + htmlType.Replace("type=\"", "").Replace("\"", "") + "\" name=\"var" + attr.Name + "\" value=\"<?php echo $" + rowVariable + "['" + attr.Name + "']; ?>\"> <br>");
+		}
+	}
+
+	WriteLine("    <input type=\"submit\" name=\"btnActualizar\" value=\"ACTUALIZAR\" class=\"btn\">");
+	WriteLine("</form>");
+}
+
+    //———————————————————————————————————————
+    // EDIT FORM TO RELATION
+    //———————————————————————————————————————
+
+void CreateEditRelationForm(Relation relation, string rowVariable)
+{
+	WriteLine("<form method=\"POST\" action=\"\">");
+
+	// Campos ocultos PK (Atributos de Relación)
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("    <input type=\"hidden\" name=\"pk_" + attribute.Name + "\" value=\"<?php echo $" + rowVariable + "['" + attribute.Name + "']; ?>\">");
+	}
+	// Campos ocultos PK (Entidades)
+	Entity[] entities = GetRelationEntities(relation);
+	foreach (var ent in entities)
+	{
+		WriteLine("    <input type=\"hidden\" name=\"pk_" + ent.AttributeKey.Name + "\" value=\"<?php echo $" + rowVariable + "['" + ent.AttributeKey.Name + "']; ?>\">");
+	}
+
+	// 1. Atributos de relación (Editables normales)
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("    <label>" + attribute.Name + ":</label>");
+		if (IsEnum(attribute))
+		{
+			// Lógica Enum (simplificada para el ejemplo, usa tu lógica Enum habitual aquí)
+			WriteLine("    <?php echo '<input type=\"text\" name=\"var" + attribute.Name + "\" value=\"' . $" + rowVariable + "['" + attribute.Name + "'] . '\">'; ?>");
+		}
+		else
+		{
+			string htmlType = GetHTMLType(attribute);
+			WriteLine("    <input type=\"" + htmlType.Replace("type=\"", "").Replace("\"", "") + "\" name=\"var" + attribute.Name + "\" value=\"<?php echo $" + rowVariable + "['" + attribute.Name + "']; ?>\">");
+		}
+		WriteLine("    <br>");
+	}
+
+	// 2. Claves foráneas (AHORA SON DESPLEGABLES EDITABLES)
+	foreach (var ent in entities)
+	{
+		// Usamos rowVariable para que el dropdown seleccione el valor actual
+		GenerateFKDropdown(ent.AttributeKey.Name, ent.Name, ent.Name, ent.AttributeKey.Name, false, rowVariable);
+	}
+
+	WriteLine("    <input type=\"submit\" name=\"btnActualizar\" value=\"ACTUALIZAR\" class=\"btn\">");
+	WriteLine("</form>");
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// CREATE QUERY
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY QUERY
+    //———————————————————————————————————————
+
+void CreateEntityQuery(Entity entity)
+{
+	// Listas dinámicas para evitar comas sueltas
+	System.Collections.Generic.List<string> cols = new System.Collections.Generic.List<string>();
+	System.Collections.Generic.List<string> vals = new System.Collections.Generic.List<string>();
+
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	for (int i = 0; i < primariesKey.Length; i++) 
+	{
+		cols.Add(primariesKey[i].AttributeKey.Name);
+		vals.Add("$" + primariesKey[i].AttributeKey.Name);
+	}
+
+	foreach(AttributeEntity attribute in entity.AttributeEntity)
+	{
+		cols.Add(attribute.Name);
+		vals.Add("$" + attribute.Name);
+	}
+
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		string fkName = "";
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt)
+		{
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity)
+			{
+				fkName = weakEnt.AttributeKey.Name + "_" + GetRole(entity, relation);
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+
+				fkName = strong.AttributeKey.Name + "_" + GetRole(entity, relation);
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+			}
+			else
+			{
+				fkName = weakEnt.AttributeKey.Name;
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+
+				fkName = strong.AttributeKey.Name;
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+			}
+		}
+		else
+		{
+			if (foreignEntities[i] == entity)
+			{
+				fkName = foreignEntities[i].AttributeKey.Name + "_" + GetRole(entity, relation);
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+			}
+			else
+			{
+				fkName = foreignEntities[i].AttributeKey.Name;
+				cols.Add(fkName);
+				vals.Add("$" + fkName);
+			}
+		}
+		foreach (AttributeRelation attr in relation.AttributeRelation)
+		{
+			fkName = attr.Name;
+			cols.Add(fkName);
+			vals.Add("$" + fkName);
+		}
+	}
+
+	WriteLine("\n\t // CONSULTA SQL");
+	WriteLine("\t $query = \"INSERT INTO " + entity.Name + " (" + string.Join(", ", cols) + ") VALUES (" + string.Join(", ", vals) + ")\";");    
+
+	WriteLine("\t if(mysqli_query($link, $query)) {");
+	WriteLine("\t\t echo \"<h3>Datos insertados correctamente</h3>\";");
+	
+	string key = primariesKey[0].AttributeKey.Name;
+	for (int i = 1; i < primariesKey.Length; i++)
+	{
+		key += " . \" - \" . $";
+		key += primariesKey[i].AttributeKey.Name;
+	}
+	WriteLine("\t\t echo \"<p>Registro creado: \" . $" + key + " . \"</p>\";"); 
+
+	WriteLine("\t\t echo \"<a href='' class='btn'>VOLVER AL FORMULARIO</a>\";");
+	WriteLine("\t } else {");
+	WriteLine("\t\t echo \"<h3>Error al insertar:</h3> \" . mysqli_error($link);");
+	WriteLine("\t }");
+	
+	WriteLine("\t mysqli_close($link);");
+}
+
+    //———————————————————————————————————————
+    // REALATION QUERY
+    //———————————————————————————————————————
+
+void CreateRelationQuery(Relation relation)
+{
+	// Listas dinámicas para evitar comas sueltas
+	System.Collections.Generic.List<string> cols = new System.Collections.Generic.List<string>();
+	System.Collections.Generic.List<string> vals = new System.Collections.Generic.List<string>();
+	System.Collections.Generic.List<string> keys = new System.Collections.Generic.List<string>();
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		cols.Add(attribute.Name);
+		vals.Add("$" + attribute.Name);
+	}
+	Entity[] entities = GetRelationEntities(relation);
+	for (int i = 0; i < entities.Length; i++)
+	{
+		cols.Add(entities[i].AttributeKey.Name);
+		vals.Add("$" + entities[i].AttributeKey.Name);
+		keys.Add(entities[i].AttributeKey.Name);
+	}
+
+	WriteLine("\n\t // CONSULTA SQL");
+	WriteLine("\t $query = \"INSERT INTO " + relation.Name + " (" + string.Join(", ", cols) + ") VALUES (" + string.Join(", ", vals) + ")\";");    
+
+	WriteLine("\t if(mysqli_query($link, $query)) {");
+	WriteLine("\t\t echo \"<h3>Datos insertados correctamente</h3>\";");
+	String registro = "\t\t echo \"<p>Registro creado: \"";
+	for(int i=0; i<keys.Count; i++)
+	{
+		if(i>0)
+			registro+=" . \" - \" ";
+		registro+=" . $" + keys[i] + " ";
+	}
+
+	registro+= ". \"</p>\";";
+	WriteLine(registro);
+	WriteLine("\t\t echo \"<a href='' class='btn'>VOLVER AL FORMULARIO</a>\";");
+	WriteLine("\t } else {");
+	WriteLine("\t\t echo \"<h3>Error al insertar:</h3> \" . mysqli_error($link);");
+	WriteLine("\t }");
+	
+	WriteLine("\t mysqli_close($link);");
+}
+#>
+
+<#+
+//———————————————————————————————————————
+// GET ATTRIBUTE TO PRINT [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // GET ATTRIBUTE TO PRINT
+    //———————————————————————————————————————
+
+string PrintAttribute(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, bool isPrimary)
+{
+	if (IsEnum(attr))
+		return GetEnumType(attr);
+	
+	string name = "input name=\"var" + attr.Name + "\" ";
+	string type = GetHTMLType(attr);
+	string constraint = GetConstraintChecks(attr);
+	string required = "";
+	string mustDo = "";
+
+	if (!attr.IsNullable || isPrimary)
+	{
+		required = "required";
+		mustDo = "*";
+	}
+	string customStyle = GetLabelStyle(attr);
+	return "<label"+customStyle+">"+attr.Name + mustDo +":</label>"+ " <" + name + type + constraint + required + ">"; 
+}
+
+    //———————————————————————————————————————
+    // GET REFLEXIVE ATTRIBUTE TO PRINT
+    //———————————————————————————————————————
+
+string PrintReflexive(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, Entity entity, Relation relation)
+{
+	if (IsEnum(attr))
+		return GetEnumType(attr);
+	
+	string name = "input name=\"var" + attr.Name + "_" + GetRole(entity, relation)  +"\" ";
+	string type = GetHTMLType(attr);
+	string constraint = GetConstraintChecks(attr);
+	string required = "";
+
+	if (!IsNullable(entity, relation))
+		required = "required";
+	string customStyle = GetLabelStyle(attr);
+	return "<label"+customStyle+">" + attr.Name + "_" + GetRole(entity, relation) + ":</label>"+ " <" + name + type + constraint + required + ">";
+}
+
+    //———————————————————————————————————————
+    // IS ENUMERATE
+    //———————————————————————————————————————
+
+bool IsEnum(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+	return (attr.DomainConstraint is EnumConstraint);
+}
+	//———————————————————————————————————————
+    // HTML TYPE
+    //———————————————————————————————————————
+
+string GetHTMLType(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+	string dt = attr.DataType.ToString();
+
+	if (dt == "String")
+		return "type=\"text\"";
+	else if (dt == "Integer" || dt == "Double")
+		return "type=\"number\"";
+	else if (dt == "Date")
+		return "type=\"date\"";
+	else
+		return "WRONG";
+}
+
+    //———————————————————————————————————————
+    // OUTPUT ENUM
+    //———————————————————————————————————————
+
+string GetEnumType(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+	EnumConstraint en = (EnumConstraint) attr.DomainConstraint;
+	string customStyle = GetLabelStyle(attr);
+	string name = "<label"+customStyle+">" + attr.Name + ":</label>" + "<select name=\"var" + attr.Name + "\" required>\n";
+	string[] values = en.ValuesList.Split(',');
+	string enumValues = "";
+	for (int i = 0; i < values.Length; i++)
+		enumValues += "\t<option value=\"" + values[i].Trim() + "\">"+ values[i].Trim() + "</option>\n";
+
+	return name + enumValues + "</select>";
+}
+
+	//———————————————————————————————————————
+	// SQL CONSTRAINT CHECKS
+	//———————————————————————————————————————
+
+string GetConstraintChecks(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr)
+{
+	if (attr.DomainConstraint is RangeConstraint rc)
+		return $" min=\"{rc.MinValue}\" max=\"{rc.MaxValue}\"";
+
+	if (attr.DomainConstraint is DateConstraint dc)
+		return $" min=\"{dc.MinDate}\" max=\"{dc.MaxDate}\"";
+
+	return "";
+}
+
+#>
+<#+
+//———————————————————————————————————————
+// STYLES [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY STYLE
+    //———————————————————————————————————————
+
+string GetEntityStyle(Entity entity)
+{
+	string output = "\t<style>\n";
+	string background;
+	string titleColor;
+	string h1Font;
+	int h1Size;
+	string h1Align;
+
+	if (this.CanvasDERAWebBD.PortalStyle != null)
+	{
+		background = this.CanvasDERAWebBD.PortalStyle.BackgroundColor != ""? this.CanvasDERAWebBD.PortalStyle.BackgroundColor : "#F0F8FF";
+		titleColor = this.CanvasDERAWebBD.PortalStyle.TitleColor != ""? this.CanvasDERAWebBD.PortalStyle.TitleColor : "#93c572";
+		h1Font     = this.CanvasDERAWebBD.PortalStyle.TitleFont != ""? this.CanvasDERAWebBD.PortalStyle.TitleFont : "Verdana";
+		h1Size     = this.CanvasDERAWebBD.PortalStyle.TitleSize > 0? this.CanvasDERAWebBD.PortalStyle.TitleSize : 24;
+		h1Align    = this.CanvasDERAWebBD.PortalStyle.TitleAlignment.ToString() != "Left"? this.CanvasDERAWebBD.PortalStyle.TitleAlignment.ToString() : "Left";
+	}
+	else
+	{
+		background = "#F0F8FF";
+		titleColor = "#93c572";
+		h1Font     = "Verdana";
+		h1Size     = 24;
+		h1Align    = "Left";
+	}
+
+	// 2. SOBRESCRIBIR CON EL ESTILO DE LA ENTIDAD (SI EXISTE)
+	// Aquí está el arreglo: Primero comprobamos "if (entity.PageStyle != null)"
+	if (entity.PageStyle != null)
+	{
+		// Solo sobrescribimos si el usuario puso un valor específico
+		if (!string.IsNullOrEmpty(entity.PageStyle.TitleColor)) 
+			titleColor = entity.PageStyle.TitleColor;
+			
+		if (!string.IsNullOrEmpty(entity.PageStyle.TitleFont)) 
+			h1Font = entity.PageStyle.TitleFont;
+			
+		// Para números, comprobamos si es distinto de 0 o del default
+		if (entity.PageStyle.TitleSize > 0) 
+			h1Size = entity.PageStyle.TitleSize;
+
+		h1Align = entity.PageStyle.TitleAlignment.ToString();
+	}
+	output += "\t\tbody { background-color: " + background + "; font-family: sans-serif; padding: 20px; }\n";
+	output+="\t\th1 { color: " + titleColor + ";\n";
+	output+="\t\t\t font-family: " + h1Font + ";\n";
+	output+="\t\t\t font-size: " + h1Size + "px;\n";
+	output+="\t\t\t text-align: " + h1Align + ";\n";
+	output+="\t\t}\n";
+	
+	// Un poco de estilo extra para que los inputs no se vean pegados
+	output+="\t\tform { display: grid; grid-template-columns: max-content 1fr; column-gap: 15px; row-gap: 10px; align-items: center; max-width: 700px; }";
+	output+="\t\tform br { display: none; }";
+	output+="\t\tlabel { white-space: nowrap; }";
+	output+="\t\tinput, select { padding: 5px; min-width: 250px; max-width: 400px; }";
+
+	output += "\t\t.pk {\n";
+	output += "\t\t\ttext-align: center;\n";
+	output += "\t\t\tbackground-color: rgba(0,0,0,0.03);\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn {\n";
+	output += "\t\t\tdisplay: inline-block;\n";
+	output += "\t\t\tmargin: 10px 10px 20px 0;\n";
+	output += "\t\t\tpadding: 10px 20px;\n";
+	output += "\t\t\tbackground-color: white;\n";
+	output += "\t\t\tcolor: " + titleColor + ";\n";
+	output += "\t\t\ttext-decoration: none;\n";
+	output += "\t\t\tborder: 2px solid " + titleColor + ";\n";
+	output += "\t\t\tborder-radius: 8px;\n";
+	output += "\t\t\tfont-weight: bold;\n";
+	output += "\t\t\ttransition: all 0.3s;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn:hover {\n";
+	output += "\t\t\tbackground-color: " + titleColor + ";\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-edit {\n";
+	output += "\t\t\tborder-color: #2c7be5;\n";
+	output += "\t\t\tcolor: #2c7be5;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-edit:hover {\n";
+	output += "\t\t\tbackground-color: #2c7be5;\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-delete {\n";
+	output += "\t\t\tborder-color: #dc3545;\n";
+	output += "\t\t\tcolor: #dc3545;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-delete:hover {\n";
+	output += "\t\t\tbackground-color: #dc3545;\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.actions {\n";
+	output += "\t\t\twhite-space: nowrap;\n";
+	output += "\t\t\ttext-align: center;\n";
+	output += "\t\t}\n";
+
+	output+="\n\t</style>";
+	return output.ToString();
+}
+
+    //———————————————————————————————————————
+    // RELATION STYLE
+    //———————————————————————————————————————
+
+string GetRelationStyle(Relation relation)
+{
+	string output = "\t<style>\n";		
+	string background;
+	string titleColor;
+	string h1Font;
+	int h1Size;
+	string h1Align;
+
+	if (this.CanvasDERAWebBD.PortalStyle != null)
+	{
+		background = this.CanvasDERAWebBD.PortalStyle.BackgroundColor != ""? this.CanvasDERAWebBD.PortalStyle.BackgroundColor : "#F0F8FF";
+		titleColor = this.CanvasDERAWebBD.PortalStyle.TitleColor != ""? this.CanvasDERAWebBD.PortalStyle.TitleColor : "#93c572";
+		h1Font     = this.CanvasDERAWebBD.PortalStyle.TitleFont != ""? this.CanvasDERAWebBD.PortalStyle.TitleFont : "Verdana";
+		h1Size     = this.CanvasDERAWebBD.PortalStyle.TitleSize > 0? this.CanvasDERAWebBD.PortalStyle.TitleSize : 24;
+		h1Align    = this.CanvasDERAWebBD.PortalStyle.TitleAlignment.ToString() != "Left"? this.CanvasDERAWebBD.PortalStyle.TitleAlignment.ToString() : "Left";
+	}
+	else
+	{
+		background = "#F0F8FF";
+		titleColor = "#93c572";
+		h1Font     = "Verdana";
+		h1Size     = 24;
+		h1Align    = "Left";
+	}
+
+	output += "\t\tbody { background-color: " + background + "; font-family: sans-serif; padding: 20px; }\n";
+	output+="\t\th1 {\n";
+	output+="\t\t\t color: " + titleColor + ";\n";
+	output+="\t\t\t font-family: " + h1Font + ";\n";
+	output+="\t\t\t font-size: " + h1Size + "px;\n";
+	output+="\t\t\t text-align: " + h1Align + ";\n";
+	output+="\t\t}\n";
+	
+	// Un poco de estilo extra para que los inputs no se vean pegados
+	output+="\t\tform { display: grid; grid-template-columns: max-content 1fr; column-gap: 15px; row-gap: 10px; align-items: center; max-width: 700px; }";
+	output+="\t\tform br { display: none; }";
+	output+="\t\tlabel { white-space: nowrap; }";
+	output+="\t\tinput, select { padding: 5px; min-width: 250px; max-width: 400px; }";
+
+	output += "\t\t.pk {\n";
+	output += "\t\t\ttext-align: center;\n";
+	output += "\t\t\tbackground-color: rgba(0,0,0,0.03);\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn {\n";
+	output += "\t\t\tdisplay: inline-block;\n";
+	output += "\t\t\tmargin: 10px 10px 20px 0;\n";
+	output += "\t\t\tpadding: 10px 20px;\n";
+	output += "\t\t\tbackground-color: white;\n";
+	output += "\t\t\tcolor: " + titleColor + ";\n";
+	output += "\t\t\ttext-decoration: none;\n";
+	output += "\t\t\tborder: 2px solid " + titleColor + ";\n";
+	output += "\t\t\tborder-radius: 8px;\n";
+	output += "\t\t\tfont-weight: bold;\n";
+	output += "\t\t\ttransition: all 0.3s;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn:hover {\n";
+	output += "\t\t\tbackground-color: " + titleColor + ";\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-edit {\n";
+	output += "\t\t\tborder-color: #2c7be5;\n";
+	output += "\t\t\tcolor: #2c7be5;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-edit:hover {\n";
+	output += "\t\t\tbackground-color: #2c7be5;\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-delete {\n";
+	output += "\t\t\tborder-color: #dc3545;\n";
+	output += "\t\t\tcolor: #dc3545;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.btn-delete:hover {\n";
+	output += "\t\t\tbackground-color: #dc3545;\n";
+	output += "\t\t\tcolor: white;\n";
+	output += "\t\t}\n";
+
+	output += "\t\t.actions {\n";
+	output += "\t\t\twhite-space: nowrap;\n";
+	output += "\t\t\ttext-align: center;\n";
+	output += "\t\t}\n";
+
+	output+="\n\t</style>";
+	return output.ToString();
+}
+
+    //———————————————————————————————————————
+    // LABEL STYLE
+    //———————————————————————————————————————
+
+string GetLabelStyle(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attribute)
+{
+	string style = "";
+	if(attribute.FieldStyle != null)
+	{
+		string color = attribute.FieldStyle.LabelColor;
+		string font = attribute.FieldStyle.LabelFont;
+		int size = attribute.FieldStyle.LabelSize;
+		style += " style=\"";
+		if (!string.IsNullOrEmpty(color))
+			style += "color: " + color + "; ";
+		if (!string.IsNullOrEmpty(font))
+			style += "font-family: " + font + "; ";
+		if (size > 0)
+			style += "font-size: " + size + "px; ";
+		style += "\"";
+	}
+	return style;
+}
+
+    //———————————————————————————————————————
+    // FIELD STYLE
+    //———————————————————————————————————————
+
+string GetFieldStyle(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attribute)
+{
+	string style = "text-align:center;";
+	if(attribute.FieldStyle != null)
+	{
+		if (!string.IsNullOrEmpty(attribute.FieldStyle.LabelColor))
+			style += "color:" + attribute.FieldStyle.LabelColor + ";";
+		if (!string.IsNullOrEmpty(attribute.FieldStyle.LabelFont))
+			style += "font-family:" + attribute.FieldStyle.LabelFont + ";";
+		if (attribute.FieldStyle.LabelSize > 0)
+			style += "font-size:" + attribute.FieldStyle.LabelSize + "px;";
+	}
+	return style;
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// PRIMARY KEY [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // GET PRIMARY KEY
+    //———————————————————————————————————————
+
+Entity[] GetAttributeKeyEntities(Entity entity)
+{
+	System.Collections.Generic.List<Entity> entKey = new System.Collections.Generic.List<Entity>();
+
+	entKey.Add(entity);
+	Entity strong = GetStrongAssociate(entity);
+	if (strong != null)
+		entKey.Add(strong);
+
+	return entKey.ToArray();
+}
+
+    //———————————————————————————————————————
+    // GET STRONG OF WEAKS ENTITIES
+    //———————————————————————————————————————
+
+Entity GetStrongAssociate(Entity weakEntity)
+{
+	if (!(weakEntity is WeakEntity))
+		return null;
+
+	foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(weakEntity))
+	{
+		if (left.Relation is WeakRelation weakRel)
+		{
+			Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(weakRel);
+			if (right != null)
+				return right.Right_Entity;
+		}
+	}
+
+	foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(weakEntity))
+	{
+		if (right.Relation is WeakRelation weakRel)
+		{
+			Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(weakRel);
+			if (left != null)
+				return left.Left_Entity;
+		}
+	}
+
+	return null;
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// FOREIGN ENTITIES [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // GET FOREIGN ENTITIES
+    //———————————————————————————————————————
+
+Entity[] GetForeignEntities(Entity entity)
+{
+	System.Collections.Generic.List<Entity> keyEntities = new System.Collections.Generic.List<Entity>();
+
+	//1. Cogemos todas nuestras relaciones por la derecha
+	foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(entity))
+	{
+		//Si son relaciones debiles (de identidad) no las cogemos (SE TRATAN APARTE!!!)
+		if (!(right.Relation is WeakRelation))
+		{
+			//Conseguimos 
+			Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(right.Relation);
+			string left_cardinality = left.Left_Cardinality.ToString();
+			string right_cardinality = right.Right_Cardinality.ToString();
+		
+			// R = 0..n 1..n / 0..1 1..1 = L
+			if((left_cardinality.CompareTo("ZeroToOne") == 0 
+				|| left_cardinality.CompareTo("OneToOne") == 0)
+			&& (right_cardinality.CompareTo("ZeroToMany") == 0
+				|| right_cardinality.CompareTo("OneToMany") == 0))
+			{
+				keyEntities.Add(left.Left_Entity);
+			}
+
+			// R = 0..1 / 1..1 0..1 = L
+			if ((left_cardinality.CompareTo("OneToOne") == 0 || left_cardinality.CompareTo("ZeroToOne") == 0)
+				&& right_cardinality.CompareTo("ZeroToOne") == 0)
+				keyEntities.Add(left.Left_Entity);
+		}
+	}
+	foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(entity))
+	{
+		if (!(left.Relation is WeakRelation))
+		{
+			Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(left.Relation);
+			string left_cardinality = left.Left_Cardinality.ToString();
+			string right_cardinality = right.Right_Cardinality.ToString();
+
+			// L = 0..n 1..n / 0..1 1..1 = R
+			if((right_cardinality.CompareTo("ZeroToOne") == 0 
+				|| right_cardinality.CompareTo("OneToOne") == 0)
+			&& (left_cardinality.CompareTo("ZeroToMany") == 0
+				|| left_cardinality.CompareTo("OneToMany") == 0))
+			{
+				keyEntities.Add(right.Right_Entity);
+			}
+
+			// L = 0..1 / 1..1 = R
+			if (right_cardinality.CompareTo("OneToOne") == 0 && left_cardinality.CompareTo("ZeroToOne") == 0 )
+				keyEntities.Add(right.Right_Entity);
+		}
+	}   
+	return keyEntities.ToArray();
+}
+
+    //———————————————————————————————————————
+    // GET ROLES
+    //———————————————————————————————————————
+
+string GetRole(Entity foreign, Relation relation)
+{
+	Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+	Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+
+	if (left.Left_Entity == right.Right_Entity)
+	{
+		string left_cardinality = left.Left_Cardinality.ToString();
+		string right_cardinality = right.Right_Cardinality.ToString();
+		if (left_cardinality.CompareTo("ZeroToMany") == 0
+			|| left_cardinality.CompareTo("OneToMany") == 0)
+			return right.Right_Role;
+		else
+		{
+			return left.Left_Role;
+		}
+	}
+	else if (left.Left_Entity == foreign)
+		return left.Left_Role;
+	else
+		return right.Right_Role;
+}
+
+    //———————————————————————————————————————
+    // PRINT FOREIGN
+    //———————————————————————————————————————
+
+string PrintForeignAttribute(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attr, Entity entity, Relation relation)
+{
+	if (IsEnum(attr))
+		return GetEnumType(attr);
+	
+	string name = "input name=\"var" + attr.Name + "\" ";
+	string type = GetHTMLType(attr);
+	string constraint = GetConstraintChecks(attr);
+	string required = "";
+
+	if (!IsNullable(entity, relation))
+		required = "required";
+
+	string customStyle = GetLabelStyle(attr);
+	return "<label"+customStyle+">"+ attr.Name +":</label>"+ " <" + name + type + constraint + required + ">"; 
+}
+
+    //———————————————————————————————————————
+    // GET FOREIGN RELATION
+    //———————————————————————————————————————
+
+Relation GetForeignRelation(Entity first, Entity last)
+{
+	foreach (Left_Re_En left in Left_Re_En.GetLinksToLeft_Relations(first))
+	{
+		if (!(left.Relation is WeakRelation))
+		{
+			Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(left.Relation);
+			Entity right_entity = right.Right_Entity;
+			if (right_entity == last)
+				return right.Relation;
+		}
+	}
+
+	foreach (Right_Re_En right in Right_Re_En.GetLinksToRight_Relations(first))
+	{
+		if (!(right.Relation is WeakRelation))
+		{
+			Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(right.Relation);
+			Entity left_entity = left.Left_Entity;
+			if (left_entity == last)
+				return left.Relation;
+		}
+	}  
+	return null;
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// PROCESS DATA [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ATTRIBUTE DATA
+    //———————————————————————————————————————
+
+void ProcessAttribute(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attribute)
+{
+	string attrName = attribute.Name;
+	string varPost = "$_POST['var" + attrName + "']";
+	
+	WriteLine("\n\t // Procesando atributo: " + attrName);
+	
+	// Verificamos el tipo de dato para saber cómo tratarlo
+	string htmlType = GetHTMLType(attribute);
+
+	// CASO 1: TEXTO (Strings, Enums, etc) -> Aplicamos tu lógica de seguridad y NULL
+	if (htmlType.Contains("text") || IsEnum(attribute)) 
+	{
+		// PHP: Recogemos el input en una variable temporal
+		WriteLine("\t $input_" + attrName + " = " + varPost + ";");
+		
+		// PHP: Tu lógica de if/else para nulos
+		WriteLine("\t if (empty($input_" + attrName + ")) {");
+		WriteLine("\t\t $" + attrName + " = \"NULL\";"); // Se guarda la palabra NULL sin comillas
+		WriteLine("\t } else {");
+		WriteLine("\t\t $clean_" + attrName + " = mysqli_real_escape_string($link, $input_" + attrName + ");");
+		WriteLine("\t\t $" + attrName + " = \"'$clean_" + attrName + "'\";"); // Se guarda 'valor' con comillas
+		WriteLine("\t }");
+	}
+	// CASO 2: NÚMEROS O FECHAS
+	// Aunque sean números, MySQL acepta comillas. Para simplificar el T4, 
+	// los trataremos como obligatorios o vacíos simples.
+	else if(htmlType.Contains("number"))
+	{
+		if(attribute.DomainConstraint is RangeConstraint rc)
+		{
+			// PHP: Recogemos el input en una variable temporal
+			WriteLine("\t $input_" + attrName + " = " + varPost + ";");
+			
+			// PHP: Tu lógica de if/else para nulos
+			WriteLine("\t if (empty($input_" + attrName + ")) {");
+			WriteLine("\t\t $" + attrName + " = "+rc.MinValue+";"); // Se guarda el minimo valor posible
+			WriteLine("\t } else {");
+			WriteLine("\t\t $" + attrName + " = \"'\" . $input_" + attrName + " . \"'\";"); // Se guarda 'valor' con comillas
+			WriteLine("\t }");
+		}
+		else
+		{
+			// PHP: Recogemos el input en una variable temporal
+			WriteLine("\t $input_" + attrName + " = " + varPost + ";");
+			
+			// PHP: Tu lógica de if/else para nulos
+			WriteLine("\t if (empty($input_" + attrName + ")) {");
+			WriteLine("\t\t $" + attrName + " = 0;"); // Se guarda el valor 0
+			WriteLine("\t } else {");
+			WriteLine("\t\t $" + attrName + " = \"'\" . $input_" + attrName + " . \"'\";"); // Se guarda 'valor' con comillas
+			WriteLine("\t }");
+		}
+	}
+	else 
+	{
+		// Si quieres aplicar también la lógica de NULL a números (ej: páginas opcionales), usa la misma lógica de arriba.
+		// Si son obligatorios, usamos esto:
+		WriteLine("\t $" + attrName + " = \"'\" . " + varPost + " . \"'\";");
+	}
+}
+
+    //———————————————————————————————————————
+    // REFLEXIVE ATTRIBUTE DATA
+    //———————————————————————————————————————
+
+void ProcessReflexive(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attribute, Entity entity, Relation relation)
+{
+	string attrName = attribute.Name + "_" + GetRole(entity, relation);
+	string varPost = "$_POST['var" + attrName + "']";
+	
+	WriteLine("\n\t // Procesando atributo: " + attrName);
+	
+	// Verificamos el tipo de dato para saber cómo tratarlo
+	string htmlType = GetHTMLType(attribute);
+
+	// CASO 1: TEXTO (Strings, Enums, etc) -> Aplicamos tu lógica de seguridad y NULL
+	if (htmlType.Contains("text") || IsEnum(attribute)) 
+	{
+		// PHP: Recogemos el input en una variable temporal
+		WriteLine("\t $input_" + attrName + " = " + varPost + ";");
+		
+		// PHP: Tu lógica de if/else para nulos
+		WriteLine("\t if (empty($input_" + attrName + ")) {");
+		WriteLine("\t\t $" + attrName + " = \"NULL\";"); // Se guarda la palabra NULL sin comillas
+		WriteLine("\t } else {");
+		WriteLine("\t\t $clean_" + attrName + " = mysqli_real_escape_string($link, $input_" + attrName + ");");
+		WriteLine("\t\t $" + attrName + " = \"'$clean_" + attrName + "'\";"); // Se guarda 'valor' con comillas
+		WriteLine("\t }");
+	}
+	// CASO 2: NÚMEROS O FECHAS
+	// Aunque sean números, MySQL acepta comillas. Para simplificar el T4, 
+	// los trataremos como obligatorios o vacíos simples.
+	else 
+	{
+		// Si quieres aplicar también la lógica de NULL a números (ej: páginas opcionales), usa la misma lógica de arriba.
+		// Si son obligatorios, usamos esto:
+		WriteLine("\t $" + attrName + " = \"'\" . " + varPost + " . \"'\";");
+	}
+}
+
+    //———————————————————————————————————————
+    // ENUMERATE DATA
+    //———————————————————————————————————————
+
+string GetEnumValuesForPHP(UPM_IPS.EARSRCNRRDERAWebBD.Attribute attribute)
+{
+	if (attribute.DomainConstraint is EnumConstraint en)
+	{
+		if (string.IsNullOrEmpty(en.ValuesList))
+			return "array()";
+		
+		string[] values = en.ValuesList.Split(',');
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		sb.Append("array(");
+	
+		for (int i = 0; i < values.Length; i++)
+		{
+			if (i > 0) sb.Append(", ");
+			// Escapar comillas simples para PHP
+			string cleanValue = values[i].Trim()
+				.Replace("'", "\\'")
+				.Replace("\"", "\\\"");
+			sb.Append("'" + cleanValue + "'");
+		}
+		sb.Append(")");
+		return sb.ToString();
+	}
+	return "array()";
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// RELATION [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // IS MANY TO MANY
+    //———————————————————————————————————————
+
+bool IsManyToMany(UPM_IPS.EARSRCNRRDERAWebBD.Relation relation)
+{
+	string left_cardinality = Left_Re_En.GetLinkToLeft_Entities(relation).Left_Cardinality.ToString();
+	string right_cardinality = Right_Re_En.GetLinkToRight_Entities(relation).Right_Cardinality.ToString();
+
+	return (left_cardinality.CompareTo("OneToMany") == 0 || left_cardinality.CompareTo("ZeroToMany") == 0)
+			&& (right_cardinality.CompareTo("OneToMany") == 0 || right_cardinality.CompareTo("ZeroToMany") == 0);
+}
+
+    //———————————————————————————————————————
+    // IS NULLABLE
+    //———————————————————————————————————————
+
+bool IsNullable(Entity entity, Relation relation)
+{
+	Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+	Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+
+	string left_cardinality = left.Left_Cardinality.ToString();
+	string right_cardinality = right.Right_Cardinality.ToString();
+
+	if(IsReflexive(relation))
+		return !(right_cardinality.CompareTo("OneToOne") == 0
+				|| left_cardinality.CompareTo("OneToOne") == 0);
+	else if (left.Left_Entity == entity)
+		return !(right_cardinality.CompareTo("OneToOne") == 0);
+	else
+		return !(left_cardinality.CompareTo("OneToOne") == 0);
+}
+
+    //———————————————————————————————————————
+    // IS REFLEXIVE
+    //———————————————————————————————————————
+
+bool IsReflexive(UPM_IPS.EARSRCNRRDERAWebBD.Relation relation)
+{
+	Entity[] entities = GetRelationEntities(relation);
+	
+	for (int i = 0; i < entities.Length; i++)
+	{
+		for (int j = 0; j < entities.Length; j++)
+		{
+			if (i != j && entities[i] == entities[j])
+				return true;
+		}
+	}
+
+	return false;
+}
+
+    //———————————————————————————————————————
+    // GET ENITITES
+    //———————————————————————————————————————
+
+Entity[] GetRelationEntities(Relation relation)
+{
+	System.Collections.Generic.List<Entity> relationEntities = new System.Collections.Generic.List<Entity>();
+
+	Left_Re_En left = Left_Re_En.GetLinkToLeft_Entities(relation);
+	Right_Re_En right = Right_Re_En.GetLinkToRight_Entities(relation);
+
+	relationEntities.Add(left.Left_Entity);
+
+	Entity strong = GetStrongAssociate(left.Left_Entity);
+	if (strong != null)
+		relationEntities.Add(strong);
+	
+	relationEntities.Add(right.Right_Entity);
+	strong = GetStrongAssociate(right.Right_Entity);
+	if (strong != null)
+		relationEntities.Add(strong);
+	
+	return relationEntities.ToArray();
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// GENERATE TABLE [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // ENTITY TABLE
+    //———————————————————————————————————————
+
+void GenerateEntityTable(Entity entity)
+{
+	WriteLine("<?php");
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" +  db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+	
+	WriteLine("\t $query = \"SELECT * FROM " + entity.Name + "\";");
+	WriteLine("\t $result = mysqli_query($link, $query);");
+
+	WriteLine("\t if (mysqli_num_rows($result) > 0) {");
+
+	// 0. BOTÓN HOME Y ESPACIADO DE TABLA
+	WriteLine("\t\t echo \"<table style='width:calc(100% - 40px); margin: 0 20px; border-collapse: collapse;'>\";"); 
+	WriteLine("\t\t echo \"<tr>\";");
+
+	// 1. CABECERA DE LA TABLA (TH)
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	for (int i = 0; i < primariesKey.Length; i++)
+		WriteLine("\t\t echo \"<th class='pk'>" + primariesKey[i].AttributeKey.Name + "</th>\";");
+
+	foreach(AttributeEntity attribute in entity.AttributeEntity) 
+		WriteLine("\t\t echo \"<th style='" + GetFieldStyle(attribute) + "'>" + attribute.Name + "</th>\";"); 
+	
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		// Lógica simplificada para FK headers (nombre básico)
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt) {
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) {
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(weakEnt.AttributeKey) + "'>" + weakEnt.AttributeKey.Name + "_" + GetRole(entity, relation) + "</th>\";");
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(strong.AttributeKey) + "'>" + strong.AttributeKey.Name + "_" + GetRole(entity, relation) + "</th>\";");
+			} else {
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(weakEnt.AttributeKey) + "'>" + weakEnt.AttributeKey.Name + "</th>\";");
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(strong.AttributeKey) + "'>" + strong.AttributeKey.Name + "</th>\";");
+			}
+		} else {
+			if (foreignEntities[i] == entity)
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(foreignEntities[i].AttributeKey) + "'>" + foreignEntities[i].AttributeKey.Name + "_" + GetRole(entity, relation) + "</th>\";");
+			else
+				WriteLine("\t\t echo \"<th style='" + GetFieldStyle(foreignEntities[i].AttributeKey) + "'>" + foreignEntities[i].AttributeKey.Name + "</th>\";");
+		}
+		foreach (AttributeRelation attr in relation.AttributeRelation)
+			WriteLine("\t\t echo \"<th style='" + GetFieldStyle(attr) + "'>" + attr.Name + "</th>\";");
+	}
+	WriteLine("\t\t echo \"<th class='pk'>ACCIONES</th>\";");
+	WriteLine("\t\t echo \"</tr>\";");
+
+	// 2. CUERPO DE LA TABLA
+	WriteLine("\t\t while($row = mysqli_fetch_assoc($result)) {");
+	WriteLine("\t\t\t echo \"<tr>\";");
+
+	// Repetimos iteración para pintar los DATOS ($row['Columna'])
+	for (int i = 0; i < primariesKey.Length; i++)
+		WriteLine("\t\t\t echo \"<td class='pk'>\" . $row['" + primariesKey[i].AttributeKey.Name + "'] . \"</td>\";");
+
+	
+	foreach(AttributeEntity attribute in entity.AttributeEntity) 
+		WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(attribute) + "'>\" . $row['" + attribute.Name + "'] . \"</td>\";");
+	
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt) {
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) {
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(weakEnt.AttributeKey) + "'>\" . $row['" + weakEnt.AttributeKey.Name + "_" + GetRole(weakEnt, relation) + "'] . \"</td>\";");
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(strong.AttributeKey) + "'>\" . $row['" + strong.AttributeKey.Name + "_" + GetRole(weakEnt, relation) + "'] . \"</td>\";");
+			} else {
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(weakEnt.AttributeKey) + "'>\" . $row['" + weakEnt.AttributeKey.Name + "'] . \"</td>\";");
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(strong.AttributeKey) + "'>\" . $row['" + strong.AttributeKey.Name + "'] . \"</td>\";");
+			}
+		} else {
+			if (foreignEntities[i] == entity)
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(foreignEntities[i].AttributeKey) + "'>\" . $row['" + foreignEntities[i].AttributeKey.Name + "_" + GetRole(foreignEntities[i], relation) + "'] . \"</td>\";");
+			else
+				WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(foreignEntities[i].AttributeKey) + "'>\" . $row['" + foreignEntities[i].AttributeKey.Name + "'] . \"</td>\";");
+		}
+		foreach (AttributeRelation attr in relation.AttributeRelation)
+			WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(attr) + "'>\" . $row['" + attr.Name + "'] . \"</td>\";");
+	}
+
+	string keyParams = "";
+	for (int i = 0; i < primariesKey.Length; i++)
+	{
+		if (i > 0) keyParams += " . \"&\" . ";
+		keyParams += "\"" + primariesKey[i].AttributeKey.Name + "=\" . urlencode($row['" + primariesKey[i].AttributeKey.Name + "'])";
+	}
+
+	WriteLine("\t\t\t $keyParams = " + keyParams + ";");
+	WriteLine("\t\t\t echo \"<td class='actions'>\";");
+	WriteLine("\t\t\t echo \"<a href='?view=edit&\" . $keyParams . \"' class='btn btn-edit'>EDITAR</a>\";");
+	WriteLine("\t\t\t echo \"<a href='?delete=1&\" . $keyParams . \"' class='btn btn-delete' onclick=\\\"return confirm('¿SEGURO QUE QUIERES BORRAR?');\\\">ELIMINAR</a>\";");
+	WriteLine("\t\t\t echo \"</td>\";");
+
+	WriteLine("\t\t\t echo \"</tr>\";");
+	WriteLine("\t\t }");
+	WriteLine("\t\t echo \"</table>\";");
+	
+	WriteLine("\t } else {");
+	// BOTÓN HOME Y ESPACIADO DE TABLA
+	WriteLine("\t\t echo \"<p style='text-align:center'>No hay registros.</p>\";");
+	WriteLine("\t }");
+	WriteLine("\t mysqli_close($link);");
+	WriteLine("?>");
+}
+
+	//———————————————————————————————————————
+    // RELATION TABLE
+    //———————————————————————————————————————
+
+void GenerateRelationTable(Relation relation)
+{
+	// Versión para Relaciones N:M
+	WriteLine("<?php");
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" +  db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+	WriteLine("\t $query = \"SELECT * FROM " + relation.Name + "\";");
+	WriteLine("\t $result = mysqli_query($link, $query);");
+
+	WriteLine("\t if (mysqli_num_rows($result) > 0) {");
+
+	// BOTÓN HOME Y ESPACIADO DE TABLA
+	WriteLine("\t\t echo \"<table style='width:calc(100% - 40px); margin:0 20px; border-collapse: collapse;'>\";");
+	WriteLine("\t\t echo \"<tr>\";");
+
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+		WriteLine("\t\t echo \"<th style='" + GetFieldStyle(attribute) + "'>" + attribute.Name + "</th>\";");
+	
+	Entity[] entities = GetRelationEntities(relation);
+	for (int i = 0; i < entities.Length; i++)
+		WriteLine("\t\t echo \"<th class='pk' style='" + GetFieldStyle(entities[i].AttributeKey) + "'>" + entities[i].AttributeKey.Name + "</th>\";");
+
+	WriteLine("\t\t echo \"<th class='pk'>ACCIONES</th>\";");
+	WriteLine("\t\t echo \"</tr>\";");
+
+	// CUERPO
+	WriteLine("\t\t while($row = mysqli_fetch_assoc($result)) {");
+	WriteLine("\t\t\t echo \"<tr>\";");
+	
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+		WriteLine("\t\t\t echo \"<td style='" + GetFieldStyle(attribute) + "'>\" . $row['" + attribute.Name + "'] . \"</td>\";");
+	
+	for (int i = 0; i < entities.Length; i++)
+		WriteLine("\t\t\t echo \"<td class='pk' style='" + GetFieldStyle(entities[i].AttributeKey) + "'>\" . $row['" + entities[i].AttributeKey.Name + "'] . \"</td>\";");
+
+	WriteLine("\t\t\t echo \"<td class='actions'>\";");
+	WriteLine("\t\t\t // Construir parámetros para claves primarias");
+	WriteLine("\t\t\t $keyParams = array();");
+
+	// Atributos de relación
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("\t\t\t $keyParams[] = \"" + attribute.Name + "=\" . urlencode($row['" + attribute.Name + "']);");
+	}
+
+	// Entidades participantes
+	Entity[] tableEntities = GetRelationEntities(relation);
+	foreach (var ent in tableEntities)
+	{
+		WriteLine("\t\t\t $keyParams[] = \"" + ent.AttributeKey.Name + "=\" . urlencode($row['" + ent.AttributeKey.Name + "']);");
+	}
+
+	WriteLine("\t\t\t $keyString = implode('&', $keyParams);");
+	WriteLine("\t\t\t echo \"<a href='?view=edit&\" . $keyString . \"' class='btn btn-edit'>EDITAR</a>\";");
+	WriteLine("\t\t\t echo \"<a href='?delete=1&\" . $keyString . \"' onclick='return confirm(\\\"¿Está seguro de eliminar este registro?\\\");' class='btn btn-delete'>ELIMINAR</a>\";");
+	WriteLine("\t\t\t echo \"</td>\";");
+
+	WriteLine("\t\t\t echo \"</tr>\";");
+	WriteLine("\t\t }");
+	WriteLine("\t\t echo \"</table>\";");
+	WriteLine("\t } else {");
+	// BOTÓN HOME Y ESPACIADO DE TABLA
+	WriteLine("\t\t echo \"<p style='text-align:center'>Sin Datos.</p>\";");
+	WriteLine("\t }");
+	WriteLine("\t mysqli_close($link);");
+	WriteLine("?>");
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// EDIT [FUNCTION BLOCK]
+//———————————————————————————————————————
+
+    //———————————————————————————————————————
+    // LOAD ENTITY DATA
+    //———————————————————————————————————————
+
+void ProcessEntityDataBaseInside(Entity entity)
+{
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" +  db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("\n\t // --- RECOGIDA Y LIMPIEZA DE DATOS ---");
+	
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	for (int i = 0; i < primariesKey.Length; i++) ProcessAttribute(primariesKey[i].AttributeKey);
+
+	foreach(AttributeEntity attribute in entity.AttributeEntity) ProcessAttribute(attribute);
+
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt) {
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) { ProcessReflexive(weakEnt.AttributeKey, weakEnt, relation); ProcessReflexive(strong.AttributeKey, weakEnt, relation); }
+			else { ProcessAttribute(weakEnt.AttributeKey); ProcessAttribute(strong.AttributeKey); }
+		} else {
+			if (foreignEntities[i] == entity) ProcessReflexive(foreignEntities[i].AttributeKey, foreignEntities[i], relation);
+			else ProcessAttribute(foreignEntities[i].AttributeKey);
+		}
+		foreach (AttributeRelation attr in relation.AttributeRelation) ProcessAttribute(attr);
+	}
+
+	// --- QUERY ---
+	CreateEntityQuery(entity);
+}
+
+    //———————————————————————————————————————
+    // LOAD RELATION DATA
+    //———————————————————————————————————————
+
+void ProcessRelationDataBaseInside(Relation relation)
+{
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" +  db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("\n\t // --- RECOGIDA DATOS ---");
+	foreach(AttributeRelation attribute in relation.AttributeRelation) ProcessAttribute(attribute);
+	Entity[] entities = GetRelationEntities(relation);
+	for (int i = 0; i < entities.Length; i++) ProcessAttribute(entities[i].AttributeKey);
+
+	CreateRelationQuery(relation);
+}
+
+    //———————————————————————————————————————
+    // UPDATE ENTITY DATA
+    //———————————————————————————————————————
+
+void ProcessEntityUpdateInside(Entity entity)
+{
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("\n\t // --- RECOGIDA DE DATOS PARA ACTUALIZACIÓN ---");
+
+	// 1. Procesar Atributos Normales (Igual que antes)
+	Entity[] primariesKey = GetAttributeKeyEntities(entity);
+	foreach(AttributeEntity attribute in entity.AttributeEntity) 
+		ProcessAttribute(attribute);
+
+	// 2. Procesar Claves Foráneas (ESTO ES LO QUE FALTABA)
+	// Necesitamos recoger los datos del $_POST para las relaciones también
+	Entity[] foreignEntities = GetForeignEntities(entity);
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		if (foreignEntities[i] is WeakEntity weakEnt) {
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) { 
+				ProcessReflexive(weakEnt.AttributeKey, weakEnt, relation); 
+				ProcessReflexive(strong.AttributeKey, weakEnt, relation); 
+			}
+			else { 
+				ProcessAttribute(weakEnt.AttributeKey); 
+				ProcessAttribute(strong.AttributeKey); 
+			}
+		} else {
+			if (foreignEntities[i] == entity) 
+				ProcessReflexive(foreignEntities[i].AttributeKey, foreignEntities[i], relation);
+			else 
+				ProcessAttribute(foreignEntities[i].AttributeKey);
+		}
+		// También procesamos los atributos de la relación si los hubiera
+		foreach (AttributeRelation attr in relation.AttributeRelation) 
+			ProcessAttribute(attr);
+	}
+
+	// 3. Construir la cláusula SET
+	WriteLine("\t $setClauses = array();");
+	
+	// A) Añadir Atributos Normales al SET
+	foreach(AttributeEntity attribute in entity.AttributeEntity)
+	{
+		WriteLine("\t if(isset($" + attribute.Name + ")) {");
+		WriteLine("\t\t $setClauses[] = \"" + attribute.Name + " = \" . $" + attribute.Name + ";");
+		WriteLine("\t }");
+	}
+
+	// B) Añadir Claves Foráneas al SET (ESTO TAMBIÉN FALTABA)
+	for(int i=0 ; i < foreignEntities.Length; i++)
+	{
+		Relation relation = GetForeignRelation(foreignEntities[i], entity);
+		string colName = "";
+		string varName = "";
+
+		if (foreignEntities[i] is WeakEntity weakEnt) {
+			Entity strong = GetStrongAssociate(weakEnt);
+			if (weakEnt == entity) {
+				// Reflexiva Débil
+				string role = GetRole(entity, relation);
+				
+				colName = weakEnt.AttributeKey.Name + "_" + role;
+				varName = "$" + colName;
+				WriteLine("\t if(isset(" + varName + ")) { $setClauses[] = \"" + colName + " = \" . " + varName + "; }");
+
+				colName = strong.AttributeKey.Name + "_" + role;
+				varName = "$" + colName;
+				WriteLine("\t if(isset(" + varName + ")) { $setClauses[] = \"" + colName + " = \" . " + varName + "; }");
+			} else {
+				// Débil Normal
+				colName = weakEnt.AttributeKey.Name;
+				varName = "$" + colName;
+				WriteLine("\t if(isset(" + varName + ")) { $setClauses[] = \"" + colName + " = \" . " + varName + "; }");
+
+				colName = strong.AttributeKey.Name;
+				varName = "$" + colName;
+				WriteLine("\t if(isset(" + varName + ")) { $setClauses[] = \"" + colName + " = \" . " + varName + "; }");
+			}
+		} else {
+			if (foreignEntities[i] == entity) {
+				// Reflexiva Normal (ej: ISBN_PRECUELA)
+				string role = GetRole(entity, relation);
+				colName = foreignEntities[i].AttributeKey.Name + "_" + role;
+				varName = "$" + colName;
+			} else {
+				// Relación Normal (ej: DNI_AUTOR)
+				colName = foreignEntities[i].AttributeKey.Name;
+				varName = "$" + colName;
+			}
+			// Escribir la línea PHP para añadir al SET
+			WriteLine("\t if(isset(" + varName + ")) {");
+			WriteLine("\t\t $setClauses[] = \"" + colName + " = \" . " + varName + ";");
+			WriteLine("\t }");
+		}
+		
+		// Atributos de relación (si los hubiera en una 1:N que se propague)
+		foreach (AttributeRelation attr in relation.AttributeRelation)
+		{
+			WriteLine("\t if(isset($" + attr.Name + ")) {");
+			WriteLine("\t\t $setClauses[] = \"" + attr.Name + " = \" . $" + attr.Name + ";");
+			WriteLine("\t }");
+		}
+	}
+
+	// 4. Construir cláusula WHERE (Clave Primaria)
+	WriteLine("\t $whereConditions = array();");
+	foreach (var pk in primariesKey)
+	{
+		WriteLine("\t $" + pk.AttributeKey.Name + " = mysqli_real_escape_string($link, $_POST['pk_" + pk.AttributeKey.Name + "']);");
+		WriteLine("\t $whereConditions[] = \"" + pk.AttributeKey.Name + " = '\" . $" + pk.AttributeKey.Name + " . \"'\" ;");
+	}
+
+	WriteLine("\t $setClause = implode(', ', $setClauses);");
+	WriteLine("\t $whereClause = implode(' AND ', $whereConditions);");
+
+	WriteLine("\n\t // CONSULTA SQL DE ACTUALIZACIÓN");
+	WriteLine("\t $query = \"UPDATE " + entity.Name + " SET \" . $setClause . \" WHERE \" . $whereClause;");
+
+	WriteLine("\t if(mysqli_query($link, $query)) {");
+	WriteLine("\t\t echo \"<h3>Registro actualizado correctamente</h3>\";");
+	WriteLine("\t\t echo \"<a href='" + entity.Name + ".php' class='btn'>VOLVER AL LISTADO</a>\";");
+	WriteLine("\t } else {");
+	WriteLine("\t\t echo \"<h3>Error al actualizar:</h3> \" . mysqli_error($link);");
+	WriteLine("\t }");
+
+	WriteLine("\t mysqli_close($link);");
+}
+
+    //———————————————————————————————————————
+    // UPDATE RELATION DATA
+    //———————————————————————————————————————
+
+void ProcessRelationUpdateInside(Relation relation)
+{
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("\t $link = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("\t if($link === false) { die(\"ERROR: No se pudo conectar\" . mysqli_connect_error()); }");
+
+	WriteLine("\n\t // --- RECOGIDA DE DATOS PARA ACTUALIZACIÓN ---");
+
+	// 1. Procesar atributos de relación
+	foreach(AttributeRelation attribute in relation.AttributeRelation) 
+		ProcessAttribute(attribute);
+
+	// 2. Procesar las Entidades (Ahora vienen del Dropdown en $_POST['varID'])
+	Entity[] entities = GetRelationEntities(relation);
+	foreach (var ent in entities)
+		ProcessAttribute(ent.AttributeKey); 
+
+	// Construir SET clause
+	WriteLine("\t $setClauses = array();");
+	
+	// Sets de Atributos
+	foreach(AttributeRelation attribute in relation.AttributeRelation) {
+		WriteLine("\t if(isset($" + attribute.Name + ")) {");
+		WriteLine("\t\t $setClauses[] = \"" + attribute.Name + " = \" . $" + attribute.Name + ";");
+		WriteLine("\t }");
+	}
+	// Sets de Entidades (Permite cambiar de libro o usuario en el préstamo)
+	foreach (var ent in entities) {
+		WriteLine("\t if(isset($" + ent.AttributeKey.Name + ")) {");
+		WriteLine("\t\t $setClauses[] = \"" + ent.AttributeKey.Name + " = \" . $" + ent.AttributeKey.Name + ";");
+		WriteLine("\t }");
+	}
+
+	// Construir WHERE clause (Usando los valores ORIGINALES ocultos)
+	WriteLine("\t $whereConditions = array();");
+
+	foreach(AttributeRelation attribute in relation.AttributeRelation)
+	{
+		WriteLine("\t $" + attribute.Name + "_original = mysqli_real_escape_string($link, $_POST['pk_" + attribute.Name + "']);");
+		WriteLine("\t $whereConditions[] = \"" + attribute.Name + " = '\" . $" + attribute.Name + "_original . \"'\" ;");
+	}
+
+	foreach (var ent in entities)
+	{
+		WriteLine("\t $" + ent.AttributeKey.Name + "_original = mysqli_real_escape_string($link, $_POST['pk_" + ent.AttributeKey.Name + "']);");
+		WriteLine("\t $whereConditions[] = \"" + ent.AttributeKey.Name + " = '\" . $" + ent.AttributeKey.Name + "_original . \"'\" ;");
+	}
+
+	WriteLine("\t $setClause = implode(', ', $setClauses);");
+	WriteLine("\t $whereClause = implode(' AND ', $whereConditions);");
+
+	WriteLine("\n\t // CONSULTA SQL DE ACTUALIZACIÓN");
+	WriteLine("\t $query = \"UPDATE " + relation.Name + " SET \" . $setClause . \" WHERE \" . $whereClause;");
+
+	WriteLine("\t if(mysqli_query($link, $query)) {");
+	WriteLine("\t\t echo \"<h3>Registro actualizado correctamente</h3>\";");
+	WriteLine("\t\t echo \"<a href='" + relation.Name + ".php' class='btn'>VOLVER AL LISTADO</a>\";");
+	WriteLine("\t } else {");
+	WriteLine("\t\t echo \"<h3>Error al actualizar:</h3> \" . mysqli_error($link);");
+	WriteLine("\t }");
+
+	WriteLine("\t mysqli_close($link);");
+}
+
+#>
+
+<#+
+//———————————————————————————————————————
+// DELATE [FUNCTION]
+//———————————————————————————————————————
+
+void GenerateFKDropdown(string fieldName, string label, string targetTable, string targetPK, bool isNullable, string currentValVar = null)
+{
+	// Estilos similares a tus inputs
+	string labelStyle = "color: #000080; font-family: Arial; font-size: 15px;"; 
+	
+	WriteLine("<label style='" + labelStyle + "'>" + label + ":</label>");
+	
+	// Iniciamos bloque PHP para rellenar el select
+	WriteLine("<?php");
+	string db = CanvasDERAWebBD.solutionDERAWebBD != ""? CanvasDERAWebBD.solutionDERAWebBD : "DERAWebBD";
+	WriteLine("$link_dd = mysqli_connect(\"localhost\", \"root\", \"\", \"" + db + "\");");
+	WriteLine("$q_dd = \"SELECT " + targetPK + " FROM " + targetTable + " ORDER BY " + targetPK + " ASC\";");
+	WriteLine("$r_dd = mysqli_query($link_dd, $q_dd);");
+	
+	string required = isNullable ? "" : "required";
+	
+	WriteLine("echo '<select name=\"var" + fieldName + "\" " + required + ">';");
+	
+	// Opción vacía si es nulo
+	if (isNullable) {
+		WriteLine("echo '<option value=\"\">-- Ninguno --</option>';");
+	} else {
+			WriteLine("echo '<option value=\"\" disabled selected>-- Seleccione --</option>';");
+	}
+
+	WriteLine("while($row_dd = mysqli_fetch_assoc($r_dd)) {");
+	WriteLine("\t $val = $row_dd['" + targetPK + "'];");
+	
+	// Lógica para marcar como seleccionado (EDIT MODE)
+	if (!string.IsNullOrEmpty(currentValVar)) {
+			WriteLine("\t $selected = ($val == $" + currentValVar + "['" + fieldName + "']) ? 'selected' : '';");
+			WriteLine("\t echo \"<option value='$val' $selected>$val</option>\";");
+	} else {
+			// Lógica normal (INSERT MODE)
+			WriteLine("\t echo \"<option value='$val'>$val</option>\";");
+	}
+	
+	WriteLine("}");
+	WriteLine("echo '</select>';");
+	WriteLine("mysqli_close($link_dd);");
+	WriteLine("?>");
+	WriteLine("<br>"); // Salto de línea estético
+}
+
+#>
